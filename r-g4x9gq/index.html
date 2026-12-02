@@ -161,6 +161,31 @@
   .wx-attr a{color:#B3A896;text-decoration:none;}
   .wx-attr a:hover{text-decoration:underline;}
 
+  /* ---------- daily quote ---------- */
+  .quote{margin:0;}
+  .q-en{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.2px;line-height:1.65;font-style:italic;color:var(--ink);}
+  .q-ko{margin:8px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.7;letter-spacing:-.2px;}
+  .q-by{margin:8px 0 0;font-size:11px;font-weight:700;color:var(--muted);text-align:right;letter-spacing:-.2px;}
+
+  /* ---------- english ---------- */
+  .en-list{list-style:none;margin:0;padding:0;}
+  .en-item{padding:9px 0;}
+  .en-item:first-child{padding-top:0;}
+  .en-item + .en-item{border-top:1px dashed var(--line-soft);}
+  .en-say{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.1px;color:var(--ink);line-height:1.5;}
+  .en-mean{margin:4px 0 0;font-size:12px;color:var(--ink-2);line-height:1.6;letter-spacing:-.2px;}
+  .en-mean::before{content:"→ ";color:var(--accent);font-weight:700;}
+
+  /* ---------- news ---------- */
+  .news-sec{padding:9px 0 2px;}
+  .news-sec:first-child{padding-top:0;}
+  .news-sec + .news-sec{border-top:1px dashed var(--line-soft);}
+  .news-list{list-style:none;margin:7px 0 0;padding:0;}
+  .news-list li{position:relative;padding:3px 0 3px 11px;font-size:12.5px;line-height:1.6;letter-spacing:-.2px;color:var(--ink-2);}
+  .news-list li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:#D8CBB6;}
+  .news-list b{font-weight:700;color:var(--ink);}
+  .news-list small{display:block;font-size:11px;color:var(--muted);margin-top:1px;line-height:1.5;}
+
   /* ---------- timeline ---------- */
   .tlx{list-style:none;margin:0;padding:0;}
   .tlx-item{position:relative;display:flex;align-items:flex-start;gap:9px;padding:9px 0;}
@@ -512,7 +537,7 @@
     <!-- ================= 오피스 ================= -->
     <section class="panel" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <h2 class="panel-title">오피스</h2>
-      <p class="panel-desc"><b>오늘 하루만</b> 보는 자리입니다. 날씨와 일정, 챙길 일을 모아 두었습니다.</p>
+      <p class="panel-desc"><b>오늘 하루만</b> 보는 자리입니다. 날씨와 명언, 영어 한 줄, 뉴스, 챙길 일을 모아 두었습니다.</p>
 
       <div class="wx">
         <div class="wx-top">
@@ -530,6 +555,64 @@
           <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Weather</a>
           · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a>
         </p>
+      </div>
+
+      <div class="card block">
+        <div class="block-head">
+          <h3>오늘의 명언</h3>
+          <span class="chip chip-ochre">12월 2일</span>
+        </div>
+        <blockquote class="quote">
+          <p class="q-en">“Freedom is never dear at any price. It is the breath of life.”</p>
+          <p class="q-ko">자유는 어떤 대가를 치르더라도 결코 비싸지 않다. 자유는 삶의 숨결이다.</p>
+          <p class="q-by">— 마하트마 간디</p>
+        </blockquote>
+      </div>
+
+      <div class="card block">
+        <div class="block-head">
+          <h3>오늘의 영어회화</h3>
+          <span class="chip chip-slate">일상 · 3시 전화영어</span>
+        </div>
+        <ul class="en-list">
+          <li class="en-item">
+            <p class="en-say">What's the weather like today?</p>
+            <p class="en-mean">오늘 날씨 어때요?</p>
+          </li>
+          <li class="en-item">
+            <p class="en-say">It's a bit chilly, so wear a warm coat.</p>
+            <p class="en-mean">좀 쌀쌀하니 따뜻한 외투 입으세요.</p>
+          </li>
+        </ul>
+        <p class="pc-tiny">오늘 날씨와 이어지는 표현입니다 · 15:00 수업 전에 소리 내어 두 번 읽어 보세요.</p>
+      </div>
+
+      <div class="card block">
+        <div class="block-head">
+          <h3>오늘의 주요 뉴스</h3>
+          <span class="chip chip-accent">12월 2일 기준</span>
+        </div>
+        <div class="news-sec">
+          <span class="chip chip-accent">정치</span>
+          <ul class="news-list">
+            <li><b>여야, 내년도 예산안 825조 원 합의</b><small>오늘 본회의 처리 예정</small></li>
+            <li><b>대통령 직속 민생대전환위원장에 우원식 전 의장 지명</b></li>
+          </ul>
+        </div>
+        <div class="news-sec">
+          <span class="chip chip-slate">사회·국제</span>
+          <ul class="news-list">
+            <li><b>북한 김정은 위원장 방중 · 시진핑 주석과 정상회담</b></li>
+            <li><b>워런 버핏, 향년 96세 별세</b></li>
+          </ul>
+        </div>
+        <div class="news-sec">
+          <span class="chip chip-green">경제</span>
+          <ul class="news-list">
+            <li><b>11월 소비자물가 2.7% · 근원물가 2.9% 상승</b></li>
+            <li><b>정부·한은, 내구재·가공식품 가격 점검</b></li>
+          </ul>
+        </div>
       </div>
 
       <div class="card block">
