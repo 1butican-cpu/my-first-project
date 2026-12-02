@@ -350,6 +350,58 @@
   .pc-list li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:#D8CBB6;}
   .pc-list li b{color:var(--ink);font-weight:700;}
   .pc-tiny{margin:10px 0 0;font-size:10px;color:var(--muted);line-height:1.6;}
+
+  /* project workspace — Notion button + memo/file record */
+  .pc-ws{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .pc-ns{
+    display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+    font-size:12px;font-weight:800;letter-spacing:-.3px;color:#8E4416;
+    background:#FCEBDA;border:1.5px solid #D07A3C;border-radius:999px;
+    padding:8px 13px;line-height:1.25;box-shadow:0 1px 3px rgba(160,90,40,.10);
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .pc-ns:hover,.pc-ns:active{background:#FADFC7;border-color:#B9652C;}
+  .pc-ns:focus-visible{outline:2px solid #E9C9B4;outline-offset:2px;}
+  .pc-ns .ext{font-size:10.5px;opacity:.85;}
+  .pc-ws-hint{font-size:10px;font-weight:600;color:#A87B57;letter-spacing:-.2px;}
+  .pc-memo{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);}
+  .pc-memo-form{display:flex;gap:6px;}
+  .pc-memo-input{
+    flex:1;min-width:0;appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--field);
+    border-radius:10px;padding:8px 10px;font-size:11.5px;font-family:inherit;color:var(--ink);letter-spacing:-.2px;
+  }
+  .pc-memo-input::placeholder{color:#B7AC9A;}
+  .pc-memo-input:focus{outline:2px solid #E9C9B4;outline-offset:0;border-color:#E0BCA4;background:#FFFDF9;}
+  .pc-memo-add{
+    flex:none;appearance:none;-webkit-appearance:none;border:0;background:var(--accent);color:#FFFDF9;
+    font-size:11.5px;font-weight:800;font-family:inherit;padding:8px 14px;border-radius:10px;cursor:pointer;letter-spacing:-.2px;
+    transition:background .15s ease;
+  }
+  .pc-memo-add:hover,.pc-memo-add:active{background:var(--accent-deep);}
+  .pc-file-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px;}
+  .pc-file-btn{
+    flex:none;appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:#FFFDF9;color:var(--ink-2);
+    font-size:10.5px;font-weight:700;font-family:inherit;padding:5px 10px;border-radius:999px;cursor:pointer;letter-spacing:-.2px;
+  }
+  .pc-file-btn:hover,.pc-file-btn:active{background:var(--field);border-color:#DED2BE;}
+  .pc-file-note{font-size:9.5px;color:var(--muted);line-height:1.5;letter-spacing:-.15px;}
+  .pc-memo-list{list-style:none;margin:0;padding:0;}
+  .pc-memo-list:not(:empty){margin-top:8px;}
+  .pc-memo-item{
+    display:flex;align-items:flex-start;gap:6px;background:var(--field);
+    border:1px solid var(--line-soft);border-radius:9px;padding:6px 8px;margin-bottom:5px;
+  }
+  .pc-memo-text{flex:1;min-width:0;font-size:11px;color:var(--ink-2);line-height:1.5;letter-spacing:-.2px;}
+  .pc-memo-text .sz{color:var(--muted);font-weight:600;font-size:10px;}
+  .pc-memo-del{
+    flex:none;appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#BDB2A0;
+    font-size:13px;line-height:1;padding:1px 4px;cursor:pointer;border-radius:6px;
+  }
+  .pc-memo-del:hover,.pc-memo-del:active{color:#A9401A;background:#F6E3D8;}
+  .pc-tip{
+    margin:8px 0 0;font-size:10px;color:#8C6A4C;line-height:1.6;letter-spacing:-.2px;
+    background:#FBF3E8;border:1px solid #F2E6D4;border-radius:9px;padding:7px 9px;
+  }
   .places{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
   .place-tag{font-size:10.5px;padding:3px 9px;border-radius:999px;background:var(--field);border:1px solid var(--line);color:var(--ink-2);font-weight:600;}
 
@@ -955,23 +1007,57 @@
     <!-- ================= 프로젝트 ================= -->
     <section class="panel" id="panel-project" role="tabpanel" aria-labelledby="tab-project" hidden>
       <h2 class="panel-title">프로젝트</h2>
-      <p class="panel-desc"><b>큰 작업 6개</b>입니다. 카드마다 무엇이고 다음에 무엇을 할지만 적었습니다.</p>
+      <p class="panel-desc"><b>큰 작업 6개</b>입니다. 각 프로젝트 카드의 비공개 작업실을 열어 파일을 올리고 작업하거나, 아래에 작업 메모를 직접 기록하실 수 있습니다.</p>
 
-        <article class="pc">
+        <article class="pc" data-proj="naepyeon">
           <div class="pc-top"><span class="pc-cat">AI 사업</span><span class="pc-owner">집필·기획 비서</span></div>
           <div class="pc-title-row"><h3>내편AI</h3><span class="chip chip-dash">기획</span></div>
           <p class="pc-next"><b>무엇 ·</b> 시민의 권리 보호를 돕는 AI 서비스</p>
           <p class="pc-next"><b>다음 단계 ·</b> 해결할 문제 하나를 골라 첫 기능 정하기</p>
+          <div class="pc-ws">
+            <a class="pc-ns" href="https://app.notion.com/p/42a3694f23738136b984cd107275c4c9" target="_blank" rel="noopener noreferrer"><span>📁 노션 비공개 작업실 열기</span><span class="ext" aria-hidden="true">↗</span></a>
+            <span class="pc-ws-hint">파일 첨부 및 기획서 작성 가능</span>
+          </div>
+          <div class="pc-memo">
+            <div class="pc-memo-form">
+              <input class="pc-memo-input" type="text" maxlength="120" placeholder="메모나 파일 이름 적어 두기" aria-label="내편AI 작업 메모">
+              <button class="pc-memo-add" type="button">추가</button>
+            </div>
+            <div class="pc-file-row">
+              <input class="pc-file" type="file" hidden aria-label="내편AI 파일 선택">
+              <button class="pc-file-btn" type="button">📎 파일 선택</button>
+              <span class="pc-file-note">* 실제 AI 분석·초안 작성은 피클 채팅에 파일을 첨부해 주시면 바로 진행됩니다.</span>
+            </div>
+            <ul class="pc-memo-list" data-plist></ul>
+            <p class="pc-tip">💬 비서에게 작업 요청 — 채팅에서 '내편AI 사업계획서 써 줘' 하고 파일을 보내시면 바로 초안을 작성합니다.</p>
+          </div>
         </article>
 
-        <article class="pc">
+        <article class="pc" data-proj="digitalparty">
           <div class="pc-top"><span class="pc-cat c2">연구</span><span class="pc-owner">집필·기획 비서</span></div>
           <div class="pc-title-row"><h3>디지털 정당</h3><span class="chip chip-dash">연구 중</span></div>
           <p class="pc-next"><b>무엇 ·</b> 시민 참여형 디지털 민주주의 플랫폼과 한국형 정당 모델</p>
           <p class="pc-next"><b>다음 단계 ·</b> 해외 사례 3곳을 골라 공통점 정리하기</p>
+          <div class="pc-ws">
+            <a class="pc-ns" href="https://app.notion.com/p/42a3694f23738185ae6cf91f33bd455d" target="_blank" rel="noopener noreferrer"><span>📁 노션 비공개 작업실 열기</span><span class="ext" aria-hidden="true">↗</span></a>
+            <span class="pc-ws-hint">파일 첨부 및 기획서 작성 가능</span>
+          </div>
+          <div class="pc-memo">
+            <div class="pc-memo-form">
+              <input class="pc-memo-input" type="text" maxlength="120" placeholder="메모나 파일 이름 적어 두기" aria-label="디지털 정당 작업 메모">
+              <button class="pc-memo-add" type="button">추가</button>
+            </div>
+            <div class="pc-file-row">
+              <input class="pc-file" type="file" hidden aria-label="디지털 정당 파일 선택">
+              <button class="pc-file-btn" type="button">📎 파일 선택</button>
+              <span class="pc-file-note">* 실제 AI 분석·초안 작성은 피클 채팅에 파일을 첨부해 주시면 바로 진행됩니다.</span>
+            </div>
+            <ul class="pc-memo-list" data-plist></ul>
+            <p class="pc-tip">💬 비서에게 작업 요청 — 채팅에서 '디지털 정당 해외 사례 비교 정리해 줘' 하고 파일을 보내시면 바로 정리합니다.</p>
+          </div>
         </article>
 
-        <article class="pc">
+        <article class="pc" data-proj="writing">
           <div class="pc-top"><span class="pc-cat c4">집필</span><span class="pc-owner">집필·기획 비서</span></div>
           <div class="pc-title-row"><h3>집필 4종</h3><span class="chip chip-ochre">4권</span></div>
           <ul class="pc-list">
@@ -981,32 +1067,98 @@
             <li><b>『면책특권』</b> — 정치 웹소설</li>
           </ul>
           <p class="pc-next"><b>다음 단계 ·</b> 네 권 중 한 권을 골라 이번 달 분량 정하기</p>
+          <div class="pc-ws">
+            <a class="pc-ns" href="https://app.notion.com/p/42a3694f2373814ba3bee2b5db57cc2b" target="_blank" rel="noopener noreferrer"><span>📁 노션 비공개 작업실 열기</span><span class="ext" aria-hidden="true">↗</span></a>
+            <span class="pc-ws-hint">파일 첨부 및 기획서 작성 가능</span>
+          </div>
+          <div class="pc-memo">
+            <div class="pc-memo-form">
+              <input class="pc-memo-input" type="text" maxlength="120" placeholder="메모나 파일 이름 적어 두기" aria-label="집필 4종 작업 메모">
+              <button class="pc-memo-add" type="button">추가</button>
+            </div>
+            <div class="pc-file-row">
+              <input class="pc-file" type="file" hidden aria-label="집필 4종 파일 선택">
+              <button class="pc-file-btn" type="button">📎 파일 선택</button>
+              <span class="pc-file-note">* 실제 AI 분석·초안 작성은 피클 채팅에 파일을 첨부해 주시면 바로 진행됩니다.</span>
+            </div>
+            <ul class="pc-memo-list" data-plist></ul>
+            <p class="pc-tip">💬 비서에게 작업 요청 — 채팅에서 '『면책특권』 1화 초안 써 줘' 하고 파일을 보내시면 바로 초안을 작성합니다.</p>
+          </div>
         </article>
 
-        <article class="pc">
+        <article class="pc" data-proj="politicsaunt">
           <div class="pc-top"><span class="pc-cat c4">글</span><span class="pc-owner">집필·기획 비서</span></div>
           <div class="pc-title-row"><h3>정치하는 이모</h3><span class="chip chip-dash">연재</span></div>
           <p class="pc-next"><b>무엇 ·</b> 정치와 사회를 일상의 언어로 풀어 쓰는 블로그·SNS 콘텐츠</p>
           <p class="pc-next"><b>다음 단계 ·</b> 이번 주 글감 하나 정해 초안 쓰기</p>
+          <div class="pc-ws">
+            <a class="pc-ns" href="https://app.notion.com/p/42a3694f237381ec8f7fc5f6be12837e" target="_blank" rel="noopener noreferrer"><span>📁 노션 비공개 작업실 열기</span><span class="ext" aria-hidden="true">↗</span></a>
+            <span class="pc-ws-hint">파일 첨부 및 기획서 작성 가능</span>
+          </div>
+          <div class="pc-memo">
+            <div class="pc-memo-form">
+              <input class="pc-memo-input" type="text" maxlength="120" placeholder="메모나 파일 이름 적어 두기" aria-label="정치하는 이모 작업 메모">
+              <button class="pc-memo-add" type="button">추가</button>
+            </div>
+            <div class="pc-file-row">
+              <input class="pc-file" type="file" hidden aria-label="정치하는 이모 파일 선택">
+              <button class="pc-file-btn" type="button">📎 파일 선택</button>
+              <span class="pc-file-note">* 실제 AI 분석·초안 작성은 피클 채팅에 파일을 첨부해 주시면 바로 진행됩니다.</span>
+            </div>
+            <ul class="pc-memo-list" data-plist></ul>
+            <p class="pc-tip">💬 비서에게 작업 요청 — 채팅에서 '정치하는 이모 이번 주 글 초안 써 줘' 하고 파일을 보내시면 바로 작성합니다.</p>
+          </div>
         </article>
 
-        <article class="pc">
+        <article class="pc" data-proj="deltis">
           <div class="pc-top"><span class="pc-cat c3">사업</span><span class="pc-owner">정보·응모 비서</span></div>
           <div class="pc-title-row"><h3>델티스</h3><span class="chip chip-green">지원 검토</span></div>
           <p class="pc-next"><b>무엇 ·</b> 선박용 모니터·해양 전자장비 기업의 성장 지원</p>
           <p class="pc-next"><b>다음 단계 ·</b> 정부 지원사업 공고와 AI 경영시스템(ISO 42001) 준비 상황 정리</p>
+          <div class="pc-ws">
+            <a class="pc-ns" href="https://app.notion.com/p/42a3694f23738136a78ed254d89b61ef" target="_blank" rel="noopener noreferrer"><span>📁 노션 비공개 작업실 열기</span><span class="ext" aria-hidden="true">↗</span></a>
+            <span class="pc-ws-hint">파일 첨부 및 기획서 작성 가능</span>
+          </div>
+          <div class="pc-memo">
+            <div class="pc-memo-form">
+              <input class="pc-memo-input" type="text" maxlength="120" placeholder="메모나 파일 이름 적어 두기" aria-label="델티스 작업 메모">
+              <button class="pc-memo-add" type="button">추가</button>
+            </div>
+            <div class="pc-file-row">
+              <input class="pc-file" type="file" hidden aria-label="델티스 파일 선택">
+              <button class="pc-file-btn" type="button">📎 파일 선택</button>
+              <span class="pc-file-note">* 실제 AI 분석·초안 작성은 피클 채팅에 파일을 첨부해 주시면 바로 진행됩니다.</span>
+            </div>
+            <ul class="pc-memo-list" data-plist></ul>
+            <p class="pc-tip">💬 비서에게 작업 요청 — 채팅에서 '델티스 지원사업 신청서 초안 써 줘' 하고 파일을 보내시면 바로 작성합니다.</p>
+          </div>
         </article>
 
-        <article class="pc">
+        <article class="pc" data-proj="outsideclass">
           <div class="pc-top"><span class="pc-cat c2">공동체</span><span class="pc-owner">생활·일정 비서</span></div>
           <div class="pc-title-row"><h3>수업 밖에서, 뭐라도</h3><span class="chip chip-dash">참여</span></div>
           <p class="pc-next"><b>무엇 ·</b> 배움과 실천을 나누는 공동체 활동</p>
           <p class="pc-next"><b>다음 단계 ·</b> 다음 모임 일정과 나눌 이야기 정리</p>
+          <div class="pc-ws">
+            <a class="pc-ns" href="https://app.notion.com/p/42a3694f237381eeb0fbc9c699f8dd66" target="_blank" rel="noopener noreferrer"><span>📁 노션 비공개 작업실 열기</span><span class="ext" aria-hidden="true">↗</span></a>
+            <span class="pc-ws-hint">파일 첨부 및 기획서 작성 가능</span>
+          </div>
+          <div class="pc-memo">
+            <div class="pc-memo-form">
+              <input class="pc-memo-input" type="text" maxlength="120" placeholder="메모나 파일 이름 적어 두기" aria-label="수업 밖에서 작업 메모">
+              <button class="pc-memo-add" type="button">추가</button>
+            </div>
+            <div class="pc-file-row">
+              <input class="pc-file" type="file" hidden aria-label="수업 밖에서 파일 선택">
+              <button class="pc-file-btn" type="button">📎 파일 선택</button>
+              <span class="pc-file-note">* 실제 AI 분석·초안 작성은 피클 채팅에 파일을 첨부해 주시면 바로 진행됩니다.</span>
+            </div>
+            <ul class="pc-memo-list" data-plist></ul>
+            <p class="pc-tip">💬 비서에게 작업 요청 — 채팅에서 '수업 밖에서 모임 안내문 써 줘' 하고 파일을 보내시면 바로 작성합니다.</p>
+          </div>
         </article>
 
-        
-
-      <p class="note">가 볼 곳 104곳은 <b>여행</b> 탭, 경매·지원금과 응모 발표일은 <b>정보</b> 탭에 모아 두었습니다.</p>
+      <p class="note">가 볼 곳 104곳은 <b>여행</b> 탭, 경매·지원금과 응모 발표일은 <b>정보</b> 탭에 모아 두었습니다. 작업실에 올린 파일과 메모는 이 기기에만 남고, 노션 작업실은 정화 님 계정으로만 열립니다.</p>
     </section>
 
     <!-- ================= 정보 ================= -->
@@ -1522,7 +1674,7 @@
 
   <footer>
     <span>AI 비서방 · 지성과자유</span>
-    <span>마지막 정리 2026.12.2 21:38</span>
+    <span>마지막 정리 2026.12.2 22:15</span>
   </footer>
 </div>
 
@@ -2118,6 +2270,107 @@
     });
     updateCounts();
   }
+
+  /* ---------- project workspace records (memo · file names) ---------- */
+  var PROJ_KEY = 'asr.projectRecords.v1';
+  var projRecords = load(PROJ_KEY, {});
+  if (!projRecords || typeof projRecords !== 'object' || Array.isArray(projRecords)) projRecords = {};
+  var PROJ_MAX = 40;
+
+  function fmtSize(b){
+    if (typeof b !== 'number' || !isFinite(b) || b < 0) return '';
+    if (b < 1024) return b + 'B';
+    if (b < 1024 * 1024) return Math.round(b / 1024) + 'KB';
+    return (b / 1024 / 1024).toFixed(1) + 'MB';
+  }
+  function projList(key){
+    var a = projRecords[key];
+    if (!Array.isArray(a)) return [];
+    return a.filter(function(r){
+      return r && typeof r.text === 'string' && r.text;
+    });
+  }
+  function renderProj(card){
+    var list = $('[data-plist]', card);
+    if (!list) return;
+    list.innerHTML = '';
+    projList(card.dataset.proj).forEach(function(r){
+      var li = document.createElement('li');
+      li.className = 'pc-memo-item';
+      var txt = document.createElement('span');
+      txt.className = 'pc-memo-text';
+      txt.textContent = (r.kind === 'file' ? '📎 ' : '') + r.text;
+      if (r.kind === 'file' && r.size){
+        var sz = document.createElement('span');
+        sz.className = 'sz';
+        sz.textContent = ' · ' + r.size;
+        txt.appendChild(sz);
+      }
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'pc-memo-del';
+      del.setAttribute('aria-label', r.text + ' 기록 지우기');
+      del.textContent = '×';
+      del.addEventListener('click', function(){
+        projRecords[card.dataset.proj] = projList(card.dataset.proj).filter(function(x){
+          return x.id !== r.id;
+        });
+        save(PROJ_KEY, projRecords);
+        renderProj(card);
+        toast('기록을 지웠습니다.');
+      });
+      li.appendChild(txt);
+      li.appendChild(del);
+      list.appendChild(li);
+    });
+  }
+  function addProjRecord(card, text, kind, size){
+    var key = card.dataset.proj;
+    var items = projList(key);
+    items.push({
+      id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      text: String(text).slice(0, 120),
+      kind: kind === 'file' ? 'file' : 'note',
+      size: size || '',
+      at: new Date().toISOString()
+    });
+    if (items.length > PROJ_MAX) items = items.slice(-PROJ_MAX);
+    projRecords[key] = items;
+    save(PROJ_KEY, projRecords);
+    renderProj(card);
+  }
+
+  $$('.pc[data-proj]').forEach(function(card){
+    var input = $('.pc-memo-input', card);
+    var addBtn = $('.pc-memo-add', card);
+    function submitNote(){
+      var v = (input && input.value || '').replace(/\s+/g, ' ').trim();
+      if (!v){ toast('적을 내용을 먼저 입력해 주세요.'); if (input) input.focus(); return; }
+      addProjRecord(card, v, 'note');
+      input.value = '';
+      toast('카드에 기록했습니다.');
+      input.focus();
+    }
+    if (addBtn) addBtn.addEventListener('click', submitNote);
+    if (input){
+      input.addEventListener('keydown', function(e){
+        if (e.key === 'Enter'){ e.preventDefault(); submitNote(); }
+      });
+    }
+    var fileBtn = $('.pc-file-btn', card);
+    var fileInput = $('.pc-file', card);
+    if (fileBtn && fileInput){
+      fileBtn.addEventListener('click', function(){ fileInput.click(); });
+      fileInput.addEventListener('change', function(){
+        var f = fileInput.files && fileInput.files[0];
+        if (!f) return;
+        addProjRecord(card, f.name, 'file', fmtSize(f.size));
+        fileInput.value = '';
+        toast('파일명과 용량을 기록했습니다.');
+      });
+    }
+    renderProj(card);
+  });
 
   /* ---------- 부트 ---------- */
   renderPlaces();
