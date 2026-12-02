@@ -192,6 +192,20 @@
   .news-list a:active b{color:var(--accent-deep);}
   .news-list a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
   .ext{display:inline-block;margin-left:3px;font-size:9.5px;font-weight:800;color:var(--accent);letter-spacing:0;transform:translateY(-1px);}
+  /* 오늘의 응모 이벤트 */
+  .evt{list-style:none;margin:2px 0 0;padding:0;}
+  .evt li{display:flex;gap:9px;align-items:flex-start;padding:8px 0;}
+  .evt li + li{border-top:1px dashed var(--line-soft);}
+  .evt-body{flex:1;min-width:0;}
+  .evt-name{margin:0;font-size:12.5px;font-weight:700;letter-spacing:-.2px;line-height:1.45;}
+  .evt-meta{margin:2px 0 0;font-size:10.5px;color:var(--muted);line-height:1.5;}
+  .evt .chip{flex:none;margin-top:1px;}
+  .evt-name a,.ann-body a,.fund h3 a,.place-name{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;}
+  .evt-name a:hover,.ann-body a:hover,.fund h3 a:hover,.place-name:hover,
+  .evt-name a:focus-visible,.ann-body a:focus-visible,.fund h3 a:focus-visible,.place-name:focus-visible{text-decoration:underline;text-underline-offset:2px;text-decoration-color:#D8CBB6;}
+  .evt-name a:focus-visible,.ann-body a:focus-visible,.fund h3 a:focus-visible,.place-name:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  .place-name{display:inline-block;padding:1px 0;}
+  .place-item.visited .place-name{text-decoration:line-through;}
 
   /* ---------- timeline ---------- */
   .tlx{list-style:none;margin:0;padding:0;}
@@ -983,6 +997,45 @@
       <h2 class="panel-title">정보</h2>
       <p class="panel-desc"><b>날짜가 걸린 정보</b>만 모았습니다. 경매는 매주 수요일 09:00에 새로 고칩니다.</p>
 
+      <!-- 오늘의 온라인 응모 이벤트 · 08:40 브리핑에서 고른 4건 -->
+      <div class="card block" style="margin-bottom:14px;">
+        <div class="block-head">
+          <h3>🎁 오늘의 응모 이벤트</h3>
+          <span class="chip chip-accent">4건 · 12/2</span>
+        </div>
+        <ul class="evt">
+          <li>
+            <div class="evt-body">
+              <p class="evt-name"><a href="https://tfood.go.kr/tfweb/ncs/ncs104View.do?boardSeq=29966&amp;menuCd=0001" target="_blank" rel="noopener noreferrer">식품안전정보원 「식품이력퀴즈」<span class="ext" aria-hidden="true">↗</span></a></p>
+              <p class="evt-meta">아이스 아메리카노 100명 · 12/14 마감 · 12/18 발표</p>
+            </div>
+            <span class="chip chip-green">응모 완료</span>
+          </li>
+          <li>
+            <div class="evt-body">
+              <p class="evt-name"><a href="https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/notice/noticeView.do?notice_sn=281" target="_blank" rel="noopener noreferrer">질병관리청 「건강 궁금증 톡」<span class="ext" aria-hidden="true">↗</span></a></p>
+              <p class="evt-meta">커피 2만원권 50명 · 12/9 마감 · 12/16 발표</p>
+            </div>
+            <span class="chip chip-green">응모 완료</span>
+          </li>
+          <li>
+            <div class="evt-body">
+              <p class="evt-name"><a href="https://www.ictr.or.kr/main/culture/cultureEventDetail.do?ended=n&amp;event_seq=811&amp;win_yn=y" target="_blank" rel="noopener noreferrer">인천교통공사 뮤지컬 「산타우체국」<span class="ext" aria-hidden="true">↗</span></a></p>
+              <p class="evt-meta">관람권 10명 · 12/6 마감 · 12/7 발표 · 로그인 필요</p>
+            </div>
+            <span class="chip chip-dash">직접 응모</span>
+          </li>
+          <li>
+            <div class="evt-body">
+              <p class="evt-name"><a href="https://koddi.or.kr/stat/html/user/nosr/evnt/notySrvcEvnt.do" target="_blank" rel="noopener noreferrer">한국장애인개발원 「장애통계 퀴즈」<span class="ext" aria-hidden="true">↗</span></a></p>
+              <p class="evt-meta">모바일 상품권 5천원 70명 · 12/15 마감 · 12/16 발표</p>
+            </div>
+            <span class="chip chip-dash">직접 응모</span>
+          </li>
+        </ul>
+        <p class="pc-tiny">이름을 누르면 공고·응모 페이지가 새 창에서 열립니다.</p>
+      </div>
+
       <div class="subtabs" role="tablist" aria-label="정보 하위 메뉴">
         <button class="subtab active" role="tab" data-isub="auction" aria-selected="true">경매 9건</button>
         <button class="subtab" role="tab" data-isub="fund" aria-selected="false">12월 지원금</button>
@@ -1156,21 +1209,21 @@
 
         <article class="fund">
           <div class="fund-top"><span class="fund-due">~12/10</span><span class="chip chip-accent">마감 임박</span></div>
-          <h3>소상공인 온라인 홍보 지원 (4차)</h3>
+          <h3><a href="https://www.fanfandaero.kr/portal/v2/preSprtBizPbancStage.do" target="_blank" rel="noopener noreferrer">소상공인 온라인 홍보 지원 (4차)<span class="ext" aria-hidden="true">↗</span></a></h3>
           <p>1:1 컨설팅 + 네이버·카카오 광고(검색·배너·플레이스) + 홍보 코칭. 사업비 275만 원 중 정부 90%(247.5만 원), 자부담 27.5만 원 + 부가세 별도 → <b>실지출 약 55만 원</b>.</p>
           <p class="fund-meta">신청 판판대로 · 40개사 내외 · 전국 소상공인</p>
         </article>
 
         <article class="fund">
           <div class="fund-top"><span class="fund-due">~12/18 18:00</span><span class="chip chip-accent">조기 마감 주의</span></div>
-          <h3>소상공인 경영안정 바우처 25만 원</h3>
+          <h3><a href="https://voucher.sbiz24.kr/" target="_blank" rel="noopener noreferrer">소상공인 경영안정 바우처 25만 원<span class="ext" aria-hidden="true">↗</span></a></h3>
           <p>전기·가스·수도, 4대보험료, 차량 연료비, 전통시장 화재공제료에 쓸 수 있는 디지털 바우처입니다. <b>12/31까지 미사용분은 회수</b>되고, 예산이 96% 소진되어 조기 마감될 수 있습니다.</p>
           <p class="fund-meta">신청 소상공인경영안정바우처.kr · 서류 없이 사업자번호+본인인증</p>
         </article>
 
         <article class="fund">
           <div class="fund-top"><span class="fund-due">~12/31</span><span class="chip chip-slate">자금 소진 시 마감</span></div>
-          <h3>서울시 저금리 소상공인 정책자금</h3>
+          <h3><a href="https://www.seoulshinbo.co.kr/wbase/contents/bbs/view/23866.do?mng_cd=STRY9788&amp;pageIndex=1" target="_blank" rel="noopener noreferrer">서울시 저금리 소상공인 정책자금<span class="ext" aria-hidden="true">↗</span></a></h3>
           <p>창업기업 이차보전 <b>1.8%·1억 원 이내</b>, 긴급자영업자 <b>연 2.5%·5천만 원</b>, 성장기반 <b>연 3.0%·5억 원</b>. 개인사업자는 모바일앱으로 방문 없이 신청합니다.</p>
           <p class="fund-meta">함께: 서울시 노란우산 월 2만 원 적립 (연말 가입 12/31까지) · 서울신용보증재단</p>
         </article>
@@ -1192,15 +1245,15 @@
             <span class="chip chip-accent">9건</span>
           </div>
           <ul class="ann">
-            <li><span class="ann-date">12/07<br>월</span><div class="ann-body"><p>김해시 자연환경보전 퀴즈</p><small>김해사랑상품권 1만원권 100명 · 개별 문자</small></div></li>
-            <li><span class="ann-date">12/08<br>화</span><div class="ann-body"><p>KISDI AI 윤리 퀴즈</p><small>1만원권 각 100명 · 홈페이지 공지·문자</small></div></li>
-            <li><span class="ann-date">12/11<br>금</span><div class="ann-body"><p>정부 어르신 지원 정책 설문 <span class="chip chip-dash">예상</span></p><small>개별 문자 안내 예정</small></div></li>
-            <li><span class="ann-date">12/11<br>금</span><div class="ann-body"><p>영상물등급위원회 만족도 조사 <span class="chip chip-dash">예상</span></p><small>영화관람권 추첨</small></div></li>
-            <li><span class="ann-date">12/16<br>수</span><div class="ann-body"><p>질병관리청 건강 궁금증 톡</p><small>모바일 커피 쿠폰 2만원권 50명</small></div></li>
-            <li><span class="ann-date">12/17<br>목</span><div class="ann-body"><p>2026 쌀력고사</p><small>네이버페이 5천원권 1,000명 · 개별 발송</small></div></li>
-            <li><span class="ann-date">12/18<br>금</span><div class="ann-body"><p>식품안전정보원 식품이력퀴즈</p><small>아이스 아메리카노 쿠폰 100명 · 개별 연락</small></div></li>
-            <li><span class="ann-date">12/23<br>수</span><div class="ann-body"><p>KINAC 뉴스레터 설문 <span class="chip chip-dash">확인일</span></p><small>치킨 3만원·교보문고 2만원 등 70명</small></div></li>
-            <li><span class="ann-date">12/31<br>목</span><div class="ann-body"><p>국민연금공단 웹진 OX 퀴즈 · 17:00</p><small>편의점 상품권 1만원권 15명</small></div></li>
+            <li><span class="ann-date">12/07<br>월</span><div class="ann-body"><p><a href="https://form.naver.com/response/Hxcc0IpwVbF" target="_blank" rel="noopener noreferrer">김해시 자연환경보전 퀴즈<span class="ext" aria-hidden="true">↗</span></a></p><small>김해사랑상품권 1만원권 100명 · 개별 문자</small></div></li>
+            <li><span class="ann-date">12/08<br>화</span><div class="ann-body"><p><a href="https://ai.kisdi.re.kr/aieth/bbs/B0000086/view.do?menuNo=400019&amp;nttId=1717" target="_blank" rel="noopener noreferrer">KISDI AI 윤리 퀴즈<span class="ext" aria-hidden="true">↗</span></a></p><small>1만원권 각 100명 · 홈페이지 공지·문자</small></div></li>
+            <li><span class="ann-date">12/11<br>금</span><div class="ann-body"><p><a href="https://form.naver.com/response/3BkHKBlbUGe" target="_blank" rel="noopener noreferrer">정부 어르신 지원 정책 설문<span class="ext" aria-hidden="true">↗</span></a> <span class="chip chip-dash">예상</span></p><small>개별 문자 안내 예정</small></div></li>
+            <li><span class="ann-date">12/11<br>금</span><div class="ann-body"><p><a href="https://form.naver.com/response/8qkHhwrrub0" target="_blank" rel="noopener noreferrer">영상물등급위원회 만족도 조사<span class="ext" aria-hidden="true">↗</span></a> <span class="chip chip-dash">예상</span></p><small>영화관람권 추첨</small></div></li>
+            <li><span class="ann-date">12/16<br>수</span><div class="ann-body"><p><a href="https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/notice/noticeView.do?notice_sn=281" target="_blank" rel="noopener noreferrer">질병관리청 건강 궁금증 톡<span class="ext" aria-hidden="true">↗</span></a></p><small>모바일 커피 쿠폰 2만원권 50명</small></div></li>
+            <li><span class="ann-date">12/17<br>목</span><div class="ann-body"><p><a href="https://docs.google.com/forms/d/e/1FAIpQLScVgzYVYTmpSyla-bxb2UA_U5S-Ai56IBkhIax4LRGH6ChbVA/viewform" target="_blank" rel="noopener noreferrer">2026 쌀력고사<span class="ext" aria-hidden="true">↗</span></a></p><small>네이버페이 5천원권 1,000명 · 개별 발송</small></div></li>
+            <li><span class="ann-date">12/18<br>금</span><div class="ann-body"><p><a href="https://tfood.go.kr/tfweb/ncs/ncs104View.do?boardSeq=29966&amp;menuCd=0001" target="_blank" rel="noopener noreferrer">식품안전정보원 식품이력퀴즈<span class="ext" aria-hidden="true">↗</span></a></p><small>아이스 아메리카노 쿠폰 100명 · 개별 연락</small></div></li>
+            <li><span class="ann-date">12/23<br>수</span><div class="ann-body"><p><a href="https://form.naver.com/response/8K10AYdT4q" target="_blank" rel="noopener noreferrer">KINAC 뉴스레터 설문<span class="ext" aria-hidden="true">↗</span></a> <span class="chip chip-dash">확인일</span></p><small>치킨 3만원·교보문고 2만원 등 70명</small></div></li>
+            <li><span class="ann-date">12/31<br>목</span><div class="ann-body"><p><a href="https://www.npswebzine.kr/html/vol206/event-03.php" target="_blank" rel="noopener noreferrer">국민연금공단 웹진 OX 퀴즈 · 17:00<span class="ext" aria-hidden="true">↗</span></a></p><small>편의점 상품권 1만원권 15명</small></div></li>
           </ul>
           <p class="pc-tiny">발표일 아침에 당첨자 명단과 문자를 확인해 알려 드립니다. 구글 캘린더에도 9건 모두 들어가 있습니다.</p>
         </div>
@@ -1937,9 +1990,18 @@
     });
     var body = document.createElement('div');
     body.className = 'place-body';
-    var nm = document.createElement('p');
+    var nm = document.createElement('a');
     nm.className = 'place-name';
+    nm.href = 'https://map.naver.com/p/search/' + encodeURIComponent(p.name);
+    nm.target = '_blank';
+    nm.rel = 'noopener noreferrer';
     nm.textContent = p.name;
+    var arw = document.createElement('span');
+    arw.className = 'ext';
+    arw.setAttribute('aria-hidden', 'true');
+    arw.textContent = '↗';
+    nm.appendChild(arw);
+    nm.addEventListener('click', function(e){ e.stopPropagation(); });
     body.appendChild(nm);
     if (p.meta){
       var mt = document.createElement('p');
