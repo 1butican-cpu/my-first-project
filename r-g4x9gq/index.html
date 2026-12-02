@@ -269,14 +269,24 @@
   .at-input::placeholder{color:#B6AC9D;}
   .at-input:focus{outline:2px solid #E9C9B4;outline-offset:0;border-color:#E0BCA4;background:#FFFDF9;}
   .at-row{display:flex;gap:7px;margin-top:7px;}
-  .at-select{
+  .at-date{
     flex:1;min-width:0;appearance:none;-webkit-appearance:none;
-    border:1px solid var(--line);background-color:var(--field);border-radius:11px;
-    padding:9px 28px 9px 11px;font-size:12px;font-weight:700;font-family:inherit;color:var(--ink-2);cursor:pointer;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%239A9184' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-    background-repeat:no-repeat;background-position:right 11px center;
+    height:38px;border:1px solid var(--line);background-color:var(--field);border-radius:11px;
+    padding:0 10px;font-size:12.5px;font-weight:700;font-family:inherit;color:var(--ink-2);cursor:pointer;
+    letter-spacing:-.2px;
   }
-  .at-select:focus{outline:2px solid #E9C9B4;outline-offset:0;border-color:#E0BCA4;}
+  .at-date:focus{outline:2px solid #E9C9B4;outline-offset:0;border-color:#E0BCA4;background:#FFFDF9;}
+  .at-date::-webkit-calendar-picker-indicator{opacity:.6;cursor:pointer;margin-right:-2px;}
+  .at-date[hidden]{display:none !important;}
+  .at-mode-row{display:flex;align-items:center;gap:7px;margin-top:7px;padding:0 1px;flex-wrap:wrap;}
+  .at-mode{
+    flex:none;appearance:none;-webkit-appearance:none;border:1px dashed #D9CFBC;background:transparent;
+    color:var(--muted);font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:-.2px;
+    padding:5px 9px;border-radius:9px;cursor:pointer;line-height:1.3;
+  }
+  .at-mode[aria-pressed="true"]{background:var(--slate-soft);border-style:solid;border-color:#D3DBE5;color:#43536A;}
+  .at-mode:focus-visible{outline:2px solid #E9C9B4;outline-offset:1px;}
+  .at-hint{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:-.2px;}
   .at-add{
     flex:none;appearance:none;-webkit-appearance:none;border:0;background:var(--accent);color:#FFFDF9;
     font-size:12.5px;font-weight:800;font-family:inherit;letter-spacing:-.3px;
@@ -742,20 +752,20 @@
       <p class="panel-desc"><b>체크해서 끝내는</b> 오늘의 실행 목록입니다. 체크한 것은 이 기기에 기억됩니다.</p>
 
       <div class="add-task">
-        <div class="at-head"><b>+ 할 일 직접 적기</b><span>바로 아래 목록에 더해집니다</span></div>
+        <div class="at-head"><b>+ 할 일 직접 적기</b><span>고른 날짜의 목록에 더해집니다</span></div>
         <form class="at-form" id="task-form" autocomplete="off">
           <input class="at-input" id="task-input" name="task" type="text" maxlength="80"
-                 placeholder="예. 내일 오후 2시 치과 예약 확인" aria-label="할 일 내용">
+                 placeholder="예. 12월 15일 치과 예약 확인" aria-label="할 일 내용">
           <div class="at-row">
-            <select class="at-select" id="task-cat" name="cat" aria-label="분류 선택">
-              <option value="today">오늘</option>
-              <option value="week">이번 주</option>
-              <option value="memo">메모</option>
-            </select>
+            <input class="at-date" id="task-date" name="date" type="date" aria-label="할 일 날짜">
             <button class="at-add" type="submit">추가</button>
           </div>
+          <div class="at-mode-row">
+            <button class="at-mode" id="task-mode" type="button" aria-pressed="false">날짜 없이 메모로 적기</button>
+            <span class="at-hint" id="task-mode-hint">날짜 칸을 탭하면 달력이 열립니다</span>
+          </div>
         </form>
-        <p class="at-note">직접 적은 할일은 이 기기에만 저장됩니다. 알림이나 캘린더 연동이 필요하면 피클 채팅에 말씀해 주세요.</p>
+        <p class="at-note">오늘은 <b>오늘</b>, 이번 주 일요일까지는 <b>이번 주</b>, 그 뒤 날짜는 <b>예정</b> 목록에 날짜와 함께 들어갑니다. 직접 적은 할일은 이 기기에만 저장됩니다.</p>
       </div>
 
       <div class="today-progress">
@@ -844,6 +854,11 @@
             </div>
           </li>
         </ul>
+      </div>
+
+      <div class="group" id="group-later" hidden>
+        <div class="group-head"><h3>예정</h3><span class="g-count">0건</span></div>
+        <ul class="task-list" data-list="later"></ul>
       </div>
 
       <div class="group">
@@ -1514,19 +1529,72 @@
     return {
       id: String(t.id || ('u' + Math.random().toString(36).slice(2, 9))),
       title: String(t.title).slice(0, 80),
-      cat: (t.cat === 'week' || t.cat === 'memo') ? t.cat : 'today',
+      date: /^\d{4}-\d{2}-\d{2}$/.test(String(t.date || '')) ? String(t.date) : '',
+      cat: (t.cat === 'week' || t.cat === 'memo' || t.cat === 'later') ? t.cat : 'today',
       done: !!t.done,
       at: t.at || ''
     };
   });
 
+  // --- 날짜 도우미 (Asia/Seoul 기준) ---
+  var DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function ymdFromLocal(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayYMD(){
+    var d = new Date();
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(d);
+      var o = {};
+      parts.forEach(function(p){ o[p.type] = p.value; });
+      if (o.year && o.month && o.day) return o.year + '-' + o.month + '-' + o.day;
+    } catch (e) {}
+    return ymdFromLocal(d);
+  }
+  function dateParts(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if (isNaN(d.getTime())) return null;
+    return { y: +m[1], m: +m[2], d: +m[3], dow: d.getUTCDay() };
+  }
+  function ymdFromUTC(t){
+    var d = new Date(t);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function dateChip(s){
+    var p = dateParts(s);
+    return p ? (p.m + '/' + p.d + ' ' + DOW_KO[p.dow]) : '';
+  }
+  function endOfWeekYMD(today){
+    var p = dateParts(today);
+    if (!p) return today;
+    var add = (7 - p.dow) % 7;   // 이번 주 일요일까지
+    return ymdFromUTC(Date.UTC(p.y, p.m - 1, p.d + add));
+  }
+  function catOf(item){
+    if (item.date) {
+      var today = todayYMD();
+      if (item.date <= today) return 'today';
+      if (item.date <= endOfWeekYMD(today)) return 'week';
+      return 'later';
+    }
+    if (item.cat === 'memo') return 'memo';
+    if (item.cat === 'week') return 'week';
+    if (item.cat === 'later') return 'later';
+    return 'today';
+  }
+
   var doneEl = $('#task-done'), totalEl = $('#task-total'), barEl = $('#task-bar');
   var lists = {
     today: document.querySelector('[data-list="today"]'),
     week: document.querySelector('[data-list="week"]'),
+    later: document.querySelector('[data-list="later"]'),
     memo: document.querySelector('[data-list="memo"]')
   };
   var memoGroup = $('#group-memo');
+  var laterGroup = $('#group-later');
 
   function persistCustom(){
     save(CUSTOM_KEY, customTasks);
@@ -1554,6 +1622,7 @@
       var cnt = group ? group.querySelector('.g-count') : null;
       if (cnt) cnt.textContent = n + '건';
       if (k === 'memo' && memoGroup) memoGroup.hidden = (n === 0);
+      if (k === 'later' && laterGroup) laterGroup.hidden = (n === 0);
     });
   }
 
@@ -1582,6 +1651,16 @@
     meta.className = 'task-meta';
     meta.textContent = '직접 적은 할일 · 이 기기에만 저장';
     body.appendChild(meta);
+
+    if (item.date) {
+      var tags = document.createElement('div');
+      tags.className = 'task-tags';
+      var chip = document.createElement('span');
+      chip.className = 'chip chip-slate';
+      chip.textContent = dateChip(item.date);
+      tags.appendChild(chip);
+      body.appendChild(tags);
+    }
 
     var del = document.createElement('button');
     del.type = 'button';
@@ -1620,9 +1699,21 @@
         el.parentNode.removeChild(el);
       });
     });
+    var buckets = { today: [], week: [], later: [], memo: [] };
     customTasks.forEach(function(item){
-      var ul = lists[item.cat] || lists.today;
-      if (ul) ul.appendChild(makeCustomTask(item));
+      var k = catOf(item);
+      (buckets[k] || buckets.memo).push(item);
+    });
+    ['week', 'later'].forEach(function(k){
+      buckets[k].sort(function(a, b){
+        if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+        return String(a.at).localeCompare(String(b.at));
+      });
+    });
+    ['today', 'week', 'later', 'memo'].forEach(function(k){
+      var ul = lists[k];
+      if (!ul) return;
+      buckets[k].forEach(function(item){ ul.appendChild(makeCustomTask(item)); });
     });
     refreshTasks();
   }
@@ -1641,9 +1732,35 @@
     });
   });
 
-  // 직접 적는 할일
-  var taskForm = $('#task-form'), taskInput = $('#task-input'), taskCat = $('#task-cat');
-  if (taskForm && taskInput && taskCat) {
+  // 직접 적는 할일 (날짜 선택 · 메모 전환)
+  var taskForm = $('#task-form'), taskInput = $('#task-input');
+  var taskDate = $('#task-date'), taskMode = $('#task-mode'), taskHint = $('#task-mode-hint');
+  var memoMode = false;
+  var TODAY = todayYMD();
+
+  function setTaskMode(memo){
+    memoMode = !!memo;
+    if (taskDate) {
+      taskDate.hidden = memoMode;
+      if (!memoMode && !dateParts(taskDate.value)) taskDate.value = TODAY;
+    }
+    if (taskMode) {
+      taskMode.setAttribute('aria-pressed', memoMode ? 'true' : 'false');
+      taskMode.textContent = memoMode ? '날짜 지정으로 돌아가기' : '날짜 없이 메모로 적기';
+    }
+    if (taskHint) taskHint.textContent = memoMode ? '날짜 없이 메모에 적어 둡니다' : '날짜 칸을 탭하면 달력이 열립니다';
+  }
+
+  if (taskDate) {
+    taskDate.min = TODAY;
+    taskDate.value = TODAY;
+  }
+  if (taskMode) {
+    taskMode.addEventListener('click', function(){ setTaskMode(!memoMode); });
+    setTaskMode(false);
+  }
+
+  if (taskForm && taskInput) {
     taskForm.addEventListener('submit', function(e){
       e.preventDefault();
       var text = (taskInput.value || '').replace(/\s+/g, ' ').trim();
@@ -1655,18 +1772,28 @@
         taskInput.focus();
         return;
       }
-      var cat = lists[taskCat.value] ? taskCat.value : 'today';
-      customTasks.push({
+      var date = '';
+      if (!memoMode) {
+        date = (taskDate && dateParts(taskDate.value)) ? taskDate.value : TODAY;
+      }
+      var item = {
         id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
         title: text.slice(0, 80),
-        cat: cat,
+        date: date,
+        cat: date ? 'today' : 'memo',
         done: false,
         at: new Date().toISOString()
-      });
+      };
+      customTasks.push(item);
       persistCustom();
       taskInput.value = '';
       renderCustom();
-      toast(cat === 'memo' ? '메모에 적어 두었습니다.' : (cat === 'week' ? '이번 주 할일에 더했습니다.' : '오늘 할일에 더했습니다.'));
+      var where = catOf(item);
+      var chipText = date ? dateChip(date) + ' ' : '';
+      toast(where === 'memo' ? '메모에 적어 두었습니다.'
+        : where === 'today' ? '오늘 할일에 더했습니다.'
+        : where === 'week' ? chipText + '이번 주 할일에 더했습니다.'
+        : chipText + '예정에 더했습니다.');
       taskInput.focus();
     });
   }
