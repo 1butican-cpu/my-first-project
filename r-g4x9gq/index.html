@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="robots" content="noindex, noarchive">
-<meta name="description" content="김정화 님의 AI 비서방 — 오늘의 일정, 할일, 프로젝트, 가 볼 곳 104곳을 한 화면에서.">
+<meta name="description" content="김정화 님의 AI 비서방 — 오늘의 일정, 할일, 프로젝트, 경매·지원금, 가 볼 곳 104곳을 한 화면에서.">
 <title>AI 비서방 · 김정화</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI 비서방 · 김정화">
-<meta property="og:description" content="오늘의 날씨와 일정, 할일, 프로젝트, 가 볼 곳 104곳을 한 화면에서 보는 개인 대시보드.">
+<meta property="og:description" content="오늘의 날씨와 일정, 할일, 프로젝트, 경매·지원금, 가 볼 곳 104곳을 한 화면에서 보는 개인 대시보드.">
 <meta property="og:url" content="https://1butican-cpu.github.io/my-first-project/r-g4x9gq/">
 <meta property="og:image" content="https://1butican-cpu.github.io/my-first-project/r-g4x9gq/preview.jpg">
 <meta property="og:locale" content="ko_KR">
@@ -99,14 +99,14 @@
 
   /* ---------- tabs ---------- */
   .tabs{
-    display:flex;gap:3px;margin-top:13px;padding-bottom:11px;
-    overflow-x:auto;scrollbar-width:none;
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;
+    margin-top:13px;padding-bottom:11px;
   }
-  .tabs::-webkit-scrollbar{display:none;}
   .tab{
     appearance:none;border:1px solid transparent;background:transparent;color:var(--ink-2);
-    font-size:13.5px;font-weight:500;letter-spacing:-.5px;
-    padding:7px 10px;border-radius:999px;white-space:nowrap;cursor:pointer;
+    font-size:12px;font-weight:600;letter-spacing:-.6px;
+    padding:7px 0;border-radius:999px;white-space:nowrap;cursor:pointer;
+    text-align:center;overflow:hidden;min-width:0;
     transition:color .15s ease,background .15s ease,border-color .15s ease;
   }
   .tab:hover{color:var(--ink);}
@@ -398,6 +398,50 @@
     background:var(--card);border:1px dashed #DFD5C3;border-radius:14px;line-height:1.7;
   }
 
+  /* ---------- info ---------- */
+  .info-head{
+    background:linear-gradient(160deg,#FFFDF8,#F8F1E4);border:1px solid var(--line);
+    border-radius:18px;padding:14px 15px;margin-bottom:12px;box-shadow:var(--shadow);
+  }
+  .info-head .ih-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .info-head h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.4px;}
+  .info-head p{margin:6px 0 0;font-size:11px;color:var(--ink-2);line-height:1.65;}
+  .info-head p b{color:var(--ink);}
+  .info-head .ih-cron{margin-top:7px;font-size:10px;color:var(--muted);font-weight:700;}
+  .sum-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px;}
+
+  .date-head{display:flex;align-items:center;gap:6px;margin:15px 2px 7px;font-size:12px;font-weight:800;letter-spacing:-.3px;color:var(--ink);}
+  .date-head .dl{flex:1;height:1px;background:var(--line);}
+  .date-head .soon{font-size:9.5px;font-weight:800;color:#FFFDF9;background:var(--accent);border-radius:999px;padding:2px 7px;letter-spacing:-.2px;}
+
+  .auc-list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);}
+  .auc{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;}
+  .auc + .auc{border-top:1px solid var(--line-soft);}
+  .auc-body{flex:1;min-width:0;}
+  .auc-name{margin:0;font-size:12.5px;font-weight:700;letter-spacing:-.3px;line-height:1.4;}
+  .auc-meta{margin:3px 0 0;font-size:10.5px;color:var(--ink-2);line-height:1.5;}
+  .auc-case{margin:2px 0 0;font-size:9.5px;color:#B3A896;line-height:1.5;}
+  .auc-right{flex:none;text-align:right;padding-top:1px;}
+  .auc-price{display:block;font-size:14px;font-weight:800;letter-spacing:-.6px;color:var(--accent-deep);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .auc-pct{display:block;font-size:9px;color:var(--muted);margin-top:1px;white-space:nowrap;}
+  .auc-flag{display:inline-block;margin-top:4px;font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--field);color:var(--muted);letter-spacing:-.2px;}
+  .auc-flag.new{background:var(--accent-soft);color:var(--accent-deep);}
+  .auc-flag.down{background:var(--green-soft);color:#37684A;}
+
+  .fund{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow);}
+  .fund-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;}
+  .fund-due{font-size:11.5px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border-radius:8px;padding:3px 9px;letter-spacing:-.2px;}
+  .fund h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.4px;line-height:1.4;}
+  .fund p{margin:5px 0 0;font-size:11px;color:var(--ink-2);line-height:1.65;}
+  .fund p b{color:var(--ink);}
+  .fund .fund-meta{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.55;}
+
+  .rule + .rule{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line-soft);}
+  .rule-q{margin:0;font-size:12px;font-weight:700;color:var(--ink);line-height:1.6;letter-spacing:-.2px;}
+  .rule-a{margin:4px 0 0;font-size:11px;color:var(--ink-2);line-height:1.6;}
+  .rule-a b{color:var(--accent-deep);}
+  .rule-when{margin:5px 0 0;font-size:9.5px;color:var(--muted);font-weight:600;}
+
   /* ---------- roster ---------- */
   .roster-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
   .roster-count{margin:0;font-size:11.5px;color:var(--ink-2);font-weight:600;}
@@ -497,7 +541,7 @@
   .toast.show{opacity:1;transform:translate(-50%,0);}
 
   @media (max-width:360px){
-    .tab{font-size:12.5px;padding:7px 8px;}
+    .tab{font-size:11px;padding:7px 0;}
     .brand h1{font-size:22px;}
     .glance{grid-template-columns:1fr;}
   }
@@ -524,10 +568,11 @@
 
     <nav class="tabs" role="tablist" aria-label="비서방 메뉴">
       <button class="tab active" role="tab" id="tab-office" data-tab="office" aria-selected="true">오피스</button>
-      <button class="tab" role="tab" id="tab-talk" data-tab="talk" aria-selected="false">대화</button>
       <button class="tab" role="tab" id="tab-tasks" data-tab="tasks" aria-selected="false">할일</button>
       <button class="tab" role="tab" id="tab-project" data-tab="project" aria-selected="false">프로젝트</button>
       <button class="tab" role="tab" id="tab-assistant" data-tab="assistant" aria-selected="false">비서</button>
+      <button class="tab" role="tab" id="tab-info" data-tab="info" aria-selected="false">정보</button>
+      <button class="tab" role="tab" id="tab-travel" data-tab="travel" aria-selected="false">여행</button>
       <button class="tab" role="tab" id="tab-settings" data-tab="settings" aria-selected="false">설정</button>
     </nav>
   </header>
@@ -655,7 +700,7 @@
           12월 공공기관 퀴즈·설문 <b>9건</b> 응모를 마쳤습니다.<br>
           다음 발표는 <b>12월 7일(월) 김해시 자연환경보전 퀴즈</b>입니다.
         </p>
-        <button class="add-card" style="margin:12px 0 0;" data-goto="project" data-sub="ann">발표일 전체 보기 →</button>
+        <button class="add-card" style="margin:12px 0 0;" data-goto="info" data-sub="ann">발표일 전체 보기 →</button>
       </div>
 
       <div class="block-head" style="padding:2px 2px 8px;">
@@ -678,57 +723,13 @@
       <div class="card block">
         <div class="block-head"><h3>바로 가기</h3></div>
         <div class="places">
-          <button class="mini-btn" data-goto="project" data-sub="travel">✈️ 가 볼 곳 104곳</button>
-          <button class="mini-btn" data-goto="project" data-sub="work">🗂 프로젝트</button>
+          <button class="mini-btn" data-goto="travel">✈️ 가 볼 곳 104곳</button>
+          <button class="mini-btn" data-goto="info">🏢 경매 9건</button>
+          <button class="mini-btn" data-goto="info" data-sub="fund">💰 12월 지원금</button>
+          <button class="mini-btn" data-goto="project">🗂 프로젝트</button>
           <button class="mini-btn" data-goto="tasks">☑️ 오늘 할일</button>
         </div>
       </div>
-    </section>
-
-    <!-- ================= 대화 ================= -->
-    <section class="panel" id="panel-talk" role="tabpanel" aria-labelledby="tab-talk" hidden>
-      <h2 class="panel-title">대화</h2>
-      <p class="panel-desc">지금도 지키고 있는 <b>규칙과 결정</b>만 남겼습니다. 잡담과 지난 브리핑은 두지 않습니다.</p>
-
-      <div class="talk">
-        <div class="talk-item hot">
-          <p class="talk-when">12월 2일 (수)</p>
-          <div class="talk-card">
-            <div class="who"><span class="dot me">김</span><span class="nm">김정화</span></div>
-            <p class="quote">“노션보다 첨부한 이미지처럼 가독성 있게 사용하고 싶다”</p>
-            <p class="talk-sum"><b>반영 ·</b> 와트 스타일의 웹 비서방으로 만들어 폰·PC에서 링크로 바로 열 수 있게 했습니다. 이 페이지가 그 화면입니다.</p>
-          </div>
-        </div>
-
-        <div class="talk-item">
-          <p class="talk-when">12월 2일 (수)</p>
-          <div class="talk-card">
-            <div class="who"><span class="dot me">김</span><span class="nm">김정화</span></div>
-            <p class="quote">“시안의 내용들이 중복되는 것 같다. 내가 대개 원하는 것은 전자책 집필, 종이책 집필, 사업계획서 작성, 그날의 할일… 디지털정당, 전화영어, 이메일확인, 날씨 등 뉴스 정보, 여행 목록 등”</p>
-            <p class="talk-sum"><b>반영 ·</b> 탭마다 역할을 하나씩만 맡도록 나눴습니다. 오피스는 오늘 날씨·일정, 할일은 체크 목록, 프로젝트는 큰 작업과 여행 목록입니다.</p>
-          </div>
-        </div>
-
-        <div class="talk-item">
-          <p class="talk-when">12월 1일 (화)</p>
-          <div class="talk-card">
-            <div class="who"><span class="dot me">김</span><span class="nm">김정화</span></div>
-            <p class="quote">“먼저 웹 시안을 하나 만들어서 보여 준 후, 내가 직접 본 후에 노션으로 이어 가는 게 어떤가”</p>
-            <p class="talk-sum"><b>결정 ·</b> 웹으로 구성을 먼저 확인하고, 마음에 드는 부분만 노션으로 옮겨 쓰기로 했습니다. 지금은 웹을 먼저 쓰고 있습니다.</p>
-          </div>
-        </div>
-
-        <div class="talk-item">
-          <p class="talk-when">12월 1일 (화)</p>
-          <div class="talk-card">
-            <div class="who"><span class="dot me">김</span><span class="nm">김정화</span></div>
-            <p class="quote">“사전등록은 빠라. 가지 않을 생각이니. 매일 아침 8시 40분에 이벤트를 엄선해 전해달라.”</p>
-            <p class="talk-sum"><b>규칙 ·</b> 방문이 필요한 사전등록은 빼고, 매일 08:40에 온라인으로 바로 응모할 수 있는 이벤트만 골라 전합니다.</p>
-          </div>
-        </div>
-      </div>
-
-      <p class="note"><b>기억하는 방식 ·</b> 여기에는 계속 지킬 규칙만 쌓입니다. 새 규칙을 말씀하시면 지성과자유가 이 자리에 더해 둡니다.</p>
     </section>
 
     <!-- ================= 할일 ================= -->
@@ -852,17 +853,9 @@
 
     <!-- ================= 프로젝트 ================= -->
     <section class="panel" id="panel-project" role="tabpanel" aria-labelledby="tab-project" hidden>
-      <h2 class="panel-title" id="project-title">프로젝트</h2>
-      <p class="panel-desc" id="project-desc"><b>큰 작업과 여행 목록</b>입니다. 카드마다 지금 어디까지 왔고 다음에 무엇을 할지만 적었습니다.</p>
+      <h2 class="panel-title">프로젝트</h2>
+      <p class="panel-desc"><b>큰 작업 7개</b>입니다. 카드마다 무엇이고 다음에 무엇을 할지만 적었습니다.</p>
 
-      <div class="subtabs" role="tablist" aria-label="프로젝트 하위 메뉴">
-        <button class="subtab active" role="tab" data-sub="work" aria-selected="true">큰 작업</button>
-        <button class="subtab" role="tab" data-sub="travel" aria-selected="false">여행 104곳</button>
-        <button class="subtab" role="tab" data-sub="ann" aria-selected="false">응모 발표일</button>
-      </div>
-
-      <!-- ---- 큰 작업 ---- -->
-      <div id="sub-work">
         <article class="pc">
           <div class="pc-top"><span class="pc-cat">AI 사업</span><span class="pc-owner">집필·기획 비서</span></div>
           <div class="pc-title-row"><h3>내편AI</h3><span class="chip chip-dash">기획</span></div>
@@ -917,23 +910,240 @@
           <p class="pc-next"><b>다음 단계 ·</b> 다음 모임 일정과 나눌 이야기 정리</p>
         </article>
 
-        <article class="pc">
-          <div class="pc-top"><span class="pc-cat c3">여행</span><span class="pc-owner">생활·일정 비서</span></div>
-          <div class="pc-title-row"><h3>가 볼 곳 104곳</h3><span class="chip chip-green">104곳</span></div>
-          <p class="pc-next"><b>무엇 ·</b> 사진 15장에서 모은 가 볼 곳을 지역별로 정리한 목록</p>
-          <div class="places">
-            <span class="place-tag">서울 6</span><span class="place-tag">수도권 10</span><span class="place-tag">경기 38</span>
-            <span class="place-tag">강원 10</span><span class="place-tag">충청 10</span><span class="place-tag">경상 10</span>
-            <span class="place-tag">전라 10</span><span class="place-tag">제주 10</span>
-          </div>
-          <button class="add-card" style="margin:12px 0 0;" data-sub="travel">목록 열어 체크하기 →</button>
-        </article>
+        
 
-        <p class="note"><b>진행 표시 ·</b> 단계 이름만 적어 두었습니다. 숫자로 된 진행률은 말씀해 주시는 대로 채우겠습니다.</p>
+      <p class="note">가 볼 곳 104곳은 <b>여행</b> 탭, 경매·지원금과 응모 발표일은 <b>정보</b> 탭에 모아 두었습니다.</p>
+    </section>
+
+    <!-- ================= 정보 ================= -->
+    <section class="panel" id="panel-info" role="tabpanel" aria-labelledby="tab-info" hidden>
+      <h2 class="panel-title">정보</h2>
+      <p class="panel-desc"><b>날짜가 걸린 정보</b>만 모았습니다. 경매는 매주 수요일 09:00에 새로 고칩니다.</p>
+
+      <div class="subtabs" role="tablist" aria-label="정보 하위 메뉴">
+        <button class="subtab active" role="tab" data-isub="auction" aria-selected="true">경매 9건</button>
+        <button class="subtab" role="tab" data-isub="fund" aria-selected="false">12월 지원금</button>
+        <button class="subtab" role="tab" data-isub="ann" aria-selected="false">발표일 9건</button>
       </div>
 
-      <!-- ---- 여행 ---- -->
-      <div id="sub-travel" hidden>
+      <div id="info-auction">
+        <div class="info-head">
+          <div class="ih-row">
+            <h3>🏢 아파트 경매</h3>
+            <span class="chip chip-accent">12/2 조회</span>
+          </div>
+          <p>서울 5구(영등포·양천·구로·서대문·마포) <b>5억~12억</b> · 고양 덕은동 <b>5억~10억</b><br>최저매각가격 기준 · 매각기일 12/2~12/16 물건 <b>9건</b></p>
+          <p class="ih-cron">매주 수요일 09:00 갱신 · 대법원 법원경매정보</p>
+        </div>
+
+        <div class="sum-row">
+          <span class="chip chip-line">양천 2</span>
+          <span class="chip chip-line">구로 2</span>
+          <span class="chip chip-line">서대문 5</span>
+          <span class="chip chip-dash">영등포 0</span>
+          <span class="chip chip-dash">마포 0</span>
+          <span class="chip chip-dash">덕은동 0</span>
+        </div>
+
+        <div class="date-head"><span>12월 3일 (목) 10:00</span><span class="soon">내일</span><span class="dl"></span></div>
+        <ul class="auc-list">
+          <li class="auc">
+            <div class="auc-body">
+              <p class="auc-name">푸른마을2단지 202동 1204호</p>
+              <p class="auc-meta">양천구 신정동 · 49.16㎡ · 13층 중 12층</p>
+              <p class="auc-case">서울남부지법 2026타경6218</p>
+            </div>
+            <div class="auc-right">
+              <b class="auc-price">6.28억</b>
+              <span class="auc-pct">최저 100%</span>
+              <span class="auc-flag new">신건</span>
+            </div>
+          </li>
+          <li class="auc">
+            <div class="auc-body">
+              <p class="auc-name">해태아파트 101동 1208호</p>
+              <p class="auc-meta">양천구 신월동 · 84.05㎡ · 18층 중 12층</p>
+              <p class="auc-case">서울남부지법 2026타경6538</p>
+            </div>
+            <div class="auc-right">
+              <b class="auc-price">6.20억</b>
+              <span class="auc-pct">최저 100%</span>
+              <span class="auc-flag new">신건</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="date-head"><span>12월 8일 (화)</span><span class="dl"></span></div>
+        <ul class="auc-list">
+          <li class="auc">
+            <div class="auc-body">
+              <p class="auc-name">풍림아이원 101동 1201호</p>
+              <p class="auc-meta">서대문구 홍은동 · 130.54㎡ · 12층</p>
+              <p class="auc-case">서울서부지법 2026타경50397</p>
+            </div>
+            <div class="auc-right">
+              <b class="auc-price">10.00억</b>
+              <span class="auc-pct">최저 100%</span>
+              <span class="auc-flag new">신건</span>
+            </div>
+          </li>
+          <li class="auc">
+            <div class="auc-body">
+              <p class="auc-name">성원아파트 104동 1004호</p>
+              <p class="auc-meta">서대문구 연희동 · 84.95㎡ · 10층</p>
+              <p class="auc-case">서울서부지법 2026타경50835</p>
+            </div>
+            <div class="auc-right">
+              <b class="auc-price">9.52억</b>
+              <span class="auc-pct">최저 100%</span>
+              <span class="auc-flag new">신건</span>
+            </div>
+          </li>
+          <li class="auc">
+            <div class="auc-body">
+              <p class="auc-name">넥서스빌 501호</p>
+              <p class="auc-meta">서대문구 홍은동 · 141.51㎡ · 5층</p>
+              <p class="auc-case">서울서부지법 2026타경50447</p>
+            </div>
+            <div class="auc-right">
+              <b class="auc-price">7.70억</b>
+              <span class="auc-pct">최저 100%</span>
+              <span class="auc-flag new">신건</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="date-head"><span>12월 9일 (수) 10:00</span><span class="dl"></span></div>
+        <ul class="auc-list">
+          <li class="auc">
+            <div class="auc-body">
+              <p class="auc-name">신도림태영타운 106동 1506호</p>
+              <p class="auc-meta">구로구 구로동 · 84.87㎡ · 21층 중 15층</p>
+              <p class="auc-case">서울남부지법 2026타경33 · 감정가 14억은 시세 재확인 권장</p>
+            </div>
+            <div class="auc-right">
+              <b class="auc-price">11.20억</b>
+              <span class="auc-pct">최저 80%</span>
+              <span class="auc-flag down">유찰 1회</span>
+            </div>
+          </li>
+          <li class="auc">
+            <div class="auc-body">
+              <p class="auc-name">상우아파트 101동 1003호</p>
+              <p class="auc-meta">구로구 개봉동 · 96.30㎡ · 10층</p>
+              <p class="auc-case">서울남부지법 2024타경139034</p>
+            </div>
+            <div class="auc-right">
+              <b class="auc-price">5.16억</b>
+              <span class="auc-pct">최저 80%</span>
+              <span class="auc-flag down">유찰 1회</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="date-head"><span>12월 15일 (화)</span><span class="dl"></span></div>
+        <ul class="auc-list">
+          <li class="auc">
+            <div class="auc-body">
+              <p class="auc-name">충정로3가 209호</p>
+              <p class="auc-meta">서대문구 충정로3가 · 99.5㎡ · 2층</p>
+              <p class="auc-case">서울서부지법 2026타경50204 · 단지명 없는 소규모 건물</p>
+            </div>
+            <div class="auc-right">
+              <b class="auc-price">6.94억</b>
+              <span class="auc-pct">최저 100%</span>
+              <span class="auc-flag new">신건</span>
+            </div>
+          </li>
+          <li class="auc">
+            <div class="auc-body">
+              <p class="auc-name">두산아파트 101동 509호</p>
+              <p class="auc-meta">서대문구 북아현동 · 59.96㎡ · 5층</p>
+              <p class="auc-case">서울서부지법 2024타경58370</p>
+            </div>
+            <div class="auc-right">
+              <b class="auc-price">6.64억</b>
+              <span class="auc-pct">최저 80%</span>
+              <span class="auc-flag down">유찰 1회</span>
+            </div>
+          </li>
+        </ul>
+
+        <p class="note">
+          <b>확인할 것 ·</b> 임차인·선순위·배당요구는 매각물건명세서(기일 1주 전부터 열람)와 등기사항전부증명서로 다시 확인해야 합니다.
+          법원경매정보는 매각기일 2주 전까지만 공개되어, 12/17 이후 기일 물건은 다음 조회 때 채워집니다.
+          마포 아현 삼환은 최저 12.06억으로 기준을 0.06억 넘었습니다.
+        </p>
+      </div>
+
+      <div id="info-fund" hidden>
+        <div class="info-head">
+          <div class="ih-row">
+            <h3>💰 12월 신청 가능한 지원금</h3>
+            <span class="chip chip-green">마감순</span>
+          </div>
+          <p>자영업·소상공인 기준으로 <b>12월에 접수 중인 것</b>만 골랐습니다. 마감일과 예산 소진에 따라 달라집니다.</p>
+        </div>
+
+        <article class="fund">
+          <div class="fund-top"><span class="fund-due">~12/10</span><span class="chip chip-accent">마감 임박</span></div>
+          <h3>소상공인 온라인 홍보 지원 (4차)</h3>
+          <p>1:1 컨설팅 + 네이버·카카오 광고(검색·배너·플레이스) + 홍보 코칭. 사업비 275만 원 중 정부 90%(247.5만 원), 자부담 27.5만 원 + 부가세 별도 → <b>실지출 약 55만 원</b>.</p>
+          <p class="fund-meta">신청 판판대로 · 40개사 내외 · 전국 소상공인</p>
+        </article>
+
+        <article class="fund">
+          <div class="fund-top"><span class="fund-due">~12/18 18:00</span><span class="chip chip-accent">조기 마감 주의</span></div>
+          <h3>소상공인 경영안정 바우처 25만 원</h3>
+          <p>전기·가스·수도, 4대보험료, 차량 연료비, 전통시장 화재공제료에 쓸 수 있는 디지털 바우처입니다. <b>12/31까지 미사용분은 회수</b>되고, 예산이 96% 소진되어 조기 마감될 수 있습니다.</p>
+          <p class="fund-meta">신청 소상공인경영안정바우처.kr · 서류 없이 사업자번호+본인인증</p>
+        </article>
+
+        <article class="fund">
+          <div class="fund-top"><span class="fund-due">~12/31</span><span class="chip chip-slate">자금 소진 시 마감</span></div>
+          <h3>서울시 저금리 소상공인 정책자금</h3>
+          <p>창업기업 이차보전 <b>1.8%·1억 원 이내</b>, 긴급자영업자 <b>연 2.5%·5천만 원</b>, 성장기반 <b>연 3.0%·5억 원</b>. 개인사업자는 모바일앱으로 방문 없이 신청합니다.</p>
+          <p class="fund-meta">함께: 서울시 노란우산 월 2만 원 적립 (연말 가입 12/31까지) · 서울신용보증재단</p>
+        </article>
+
+        <article class="fund">
+          <div class="fund-top"><span class="fund-due">상시</span><span class="chip chip-green">예산 소진 시까지</span></div>
+          <h3>자영업자 고용보험료 지원</h3>
+          <p>납부한 보험료의 <b>50~80%를 최대 5년</b> 환급합니다. 폐업 시 실업급여(최대 7개월)와 정책자금 금리 0.1%p 감면도 따라옵니다.</p>
+          <p class="fund-meta">신청 소상공인24 · 신규 가입은 총보험에서 가입과 지원을 함께</p>
+        </article>
+
+        <p class="note"><b>확인할 것 ·</b> 마감일·지원 금액·자격은 공고마다 달라집니다. 신청 전 공고에서 조건을 한 번 더 확인하세요.</p>
+      </div>
+
+      <div id="info-ann" hidden>
+        <div class="card block">
+          <div class="block-head">
+            <h3>12월 응모 이벤트 발표일</h3>
+            <span class="chip chip-accent">9건</span>
+          </div>
+          <ul class="ann">
+            <li><span class="ann-date">12/07<br>월</span><div class="ann-body"><p>김해시 자연환경보전 퀴즈</p><small>김해사랑상품권 1만원권 100명 · 개별 문자</small></div></li>
+            <li><span class="ann-date">12/08<br>화</span><div class="ann-body"><p>KISDI AI 윤리 퀴즈</p><small>1만원권 각 100명 · 홈페이지 공지·문자</small></div></li>
+            <li><span class="ann-date">12/11<br>금</span><div class="ann-body"><p>정부 어르신 지원 정책 설문 <span class="chip chip-dash">예상</span></p><small>개별 문자 안내 예정</small></div></li>
+            <li><span class="ann-date">12/11<br>금</span><div class="ann-body"><p>영상물등급위원회 만족도 조사 <span class="chip chip-dash">예상</span></p><small>영화관람권 추첨</small></div></li>
+            <li><span class="ann-date">12/16<br>수</span><div class="ann-body"><p>질병관리청 건강 궁금증 톡</p><small>모바일 커피 쿠폰 2만원권 50명</small></div></li>
+            <li><span class="ann-date">12/17<br>목</span><div class="ann-body"><p>2026 쌀력고사</p><small>네이버페이 5천원권 1,000명 · 개별 발송</small></div></li>
+            <li><span class="ann-date">12/18<br>금</span><div class="ann-body"><p>식품안전정보원 식품이력퀴즈</p><small>아이스 아메리카노 쿠폰 100명 · 개별 연락</small></div></li>
+            <li><span class="ann-date">12/23<br>수</span><div class="ann-body"><p>KINAC 뉴스레터 설문 <span class="chip chip-dash">확인일</span></p><small>치킨 3만원·교보문고 2만원 등 70명</small></div></li>
+            <li><span class="ann-date">12/31<br>목</span><div class="ann-body"><p>국민연금공단 웹진 OX 퀴즈 · 17:00</p><small>편의점 상품권 1만원권 15명</small></div></li>
+          </ul>
+          <p class="pc-tiny">발표일 아침에 당첨자 명단과 문자를 확인해 알려 드립니다. 구글 캘린더에도 9건 모두 들어가 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 여행 ================= -->
+    <section class="panel" id="panel-travel" role="tabpanel" aria-labelledby="tab-travel" hidden>
+      <h2 class="panel-title">여행</h2>
+      <p class="panel-desc"><b>가 볼 곳 104곳</b>입니다. 다녀온 곳은 체크해 두면 이 기기에 기억되고, 아래에서 모아 볼 수 있습니다.</p>
+
+      <div id="view-travel">
         <div class="travel-head">
           <div class="th-row">
             <h3>✈️ 가 볼 곳 104곳</h3>
@@ -955,28 +1165,6 @@
         </div>
 
         <div id="place-results"></div>
-      </div>
-
-      <!-- ---- 발표일 ---- -->
-      <div id="sub-ann" hidden>
-        <div class="card block">
-          <div class="block-head">
-            <h3>12월 응모 이벤트 발표일</h3>
-            <span class="chip chip-accent">9건</span>
-          </div>
-          <ul class="ann">
-            <li><span class="ann-date">12/07<br>월</span><div class="ann-body"><p>김해시 자연환경보전 퀴즈</p><small>김해사랑상품권 1만원권 100명 · 개별 문자</small></div></li>
-            <li><span class="ann-date">12/08<br>화</span><div class="ann-body"><p>KISDI AI 윤리 퀴즈</p><small>1만원권 각 100명 · 홈페이지 공지·문자</small></div></li>
-            <li><span class="ann-date">12/11<br>금</span><div class="ann-body"><p>정부 어르신 지원 정책 설문 <span class="chip chip-dash">예상</span></p><small>개별 문자 안내 예정</small></div></li>
-            <li><span class="ann-date">12/11<br>금</span><div class="ann-body"><p>영상물등급위원회 만족도 조사 <span class="chip chip-dash">예상</span></p><small>영화관람권 추첨</small></div></li>
-            <li><span class="ann-date">12/16<br>수</span><div class="ann-body"><p>질병관리청 건강 궁금증 톡</p><small>모바일 커피 쿠폰 2만원권 50명</small></div></li>
-            <li><span class="ann-date">12/17<br>목</span><div class="ann-body"><p>2026 쌀력고사</p><small>네이버페이 5천원권 1,000명 · 개별 발송</small></div></li>
-            <li><span class="ann-date">12/18<br>금</span><div class="ann-body"><p>식품안전정보원 식품이력퀴즈</p><small>아이스 아메리카노 쿠폰 100명 · 개별 연락</small></div></li>
-            <li><span class="ann-date">12/23<br>수</span><div class="ann-body"><p>KINAC 뉴스레터 설문 <span class="chip chip-dash">확인일</span></p><small>치킨 3만원·교보문고 2만원 등 70명</small></div></li>
-            <li><span class="ann-date">12/31<br>목</span><div class="ann-body"><p>국민연금공단 웹진 OX 퀴즈 · 17:00</p><small>편의점 상품권 1만원권 15명</small></div></li>
-          </ul>
-          <p class="pc-tiny">발표일 아침에 당첨자 명단과 문자를 확인해 알려 드립니다. 구글 캘린더에도 9건 모두 들어가 있습니다.</p>
-        </div>
       </div>
     </section>
 
@@ -1082,7 +1270,7 @@
       <p class="panel-desc">정해 주신 <b>규칙과 알림</b>입니다. 켜고 끄는 것은 이 기기에서 바로 됩니다.</p>
 
       <div class="card block">
-        <div class="block-head"><h3>브리핑과 알림</h3><span class="chip chip-line">5개</span></div>
+        <div class="block-head"><h3>브리핑과 알림</h3><span class="chip chip-line">6개</span></div>
         <div class="set-row">
           <div class="set-body">
             <p class="set-title">매일 08:40 브리핑</p>
@@ -1118,6 +1306,38 @@
           </div>
           <button class="switch" data-set="mail" aria-pressed="true" aria-label="이메일 확인 알림"></button>
         </div>
+        <div class="set-row">
+          <div class="set-body">
+            <p class="set-title">매주 수요일 09:00 경매 알림</p>
+            <p class="set-sub">서울 5구·고양 덕은동 아파트 경매를 새로 조회해 정보 탭과 채팅으로 보냅니다</p>
+          </div>
+          <button class="switch" data-set="auction" aria-pressed="true" aria-label="매주 경매 알림"></button>
+        </div>
+      </div>
+
+      <div class="card block">
+        <div class="block-head"><h3>계속 지키는 규칙</h3><span class="chip chip-slate">4건</span></div>
+        <div class="rule">
+          <p class="rule-q">“노션보다 첨부한 이미지처럼 가독성 있게 사용하고 싶다”</p>
+          <p class="rule-a"><b>반영 ·</b> 와트 스타일의 웹 비서방으로 만들어 폰·PC에서 링크로 바로 열 수 있게 했습니다.</p>
+          <p class="rule-when">12월 2일</p>
+        </div>
+        <div class="rule">
+          <p class="rule-q">“시안의 내용들이 중복되는 것 같다. 전자책·종이책 집필, 사업계획서, 그날의 할일, 디지털정당, 전화영어, 이메일, 뉴스, 여행 목록…”</p>
+          <p class="rule-a"><b>반영 ·</b> 탭마다 역할을 하나씩만 맡깁니다. 오피스는 오늘 정보, 정보는 경매·지원금·발표일, 여행은 가 볼 곳입니다.</p>
+          <p class="rule-when">12월 2일</p>
+        </div>
+        <div class="rule">
+          <p class="rule-q">“먼저 웹 시안을 하나 만들어서 보여 준 후, 내가 직접 본 후에 노션으로 이어 가는 게 어떤가”</p>
+          <p class="rule-a"><b>결정 ·</b> 웹으로 구성을 먼저 확인하고, 마음에 드는 부분만 노션으로 옮겨 쓰기로 했습니다.</p>
+          <p class="rule-when">12월 1일</p>
+        </div>
+        <div class="rule">
+          <p class="rule-q">“사전등록은 빠라. 가지 않을 생각이니. 매일 아침 8시 40분에 이벤트를 엄선해 전해달라.”</p>
+          <p class="rule-a"><b>규칙 ·</b> 방문이 필요한 사전등록은 빼고, 매일 08:40에 온라인으로 바로 응모할 수 있는 이벤트만 골라 전합니다.</p>
+          <p class="rule-when">12월 1일</p>
+        </div>
+        <p class="rule-when" style="margin-top:11px;padding-top:10px;border-top:1px dashed var(--line-soft);">새 규칙을 말씀하시면 지성과자유가 이 자리에 더해 둡니다.</p>
       </div>
 
       <div class="card block">
@@ -1188,8 +1408,9 @@
   /* ---------- tabs ---------- */
   var tabs = $$('.tab');
   var panels = $$('.panel');
-  var subs = $$('.subtab');
-  var subViews = { work: $('#sub-work'), travel: $('#sub-travel'), ann: $('#sub-ann') };
+  var infoTabs = $$('.subtab');
+  var infoViews = { auction: $('#info-auction'), fund: $('#info-fund'), ann: $('#info-ann') };
+  var currentInfo = 'auction';
 
   function showTab(name, sub){
     tabs.forEach(function(t){
@@ -1198,59 +1419,50 @@
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     panels.forEach(function(p){ p.hidden = (p.id !== 'panel-' + name); });
-    if (name === 'project') showSub(sub || currentSub || 'work');
-    if (history.replaceState) {
-      var h = '#' + name + (name === 'project' && (sub || currentSub) ? '/' + (sub || currentSub) : '');
-      try { history.replaceState(null, '', h); } catch(e){}
-    }
+    if (name === 'info') showInfo(sub || currentInfo || 'auction');
+    var h = '#' + name + (name === 'info' ? '/' + (sub || currentInfo || 'auction') : '');
+    if (history.replaceState) { try { history.replaceState(null, '', h); } catch(e){} }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  var currentSub = 'work';
-  function showSub(name){
-    currentSub = name;
-    subs.forEach(function(b){
-      var on = b.dataset.sub === name;
+  function showInfo(name){
+    if (!infoViews[name]) name = 'auction';
+    currentInfo = name;
+    infoTabs.forEach(function(b){
+      var on = b.dataset.isub === name;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    Object.keys(subViews).forEach(function(k){ subViews[k].hidden = (k !== name); });
-    var TITLES = {
-      work: ['프로젝트', '<b>큰 작업과 여행 목록</b>입니다. 카드마다 지금 어디까지 왔고 다음에 무엇을 할지만 적었습니다.'],
-      travel: ['가 볼 곳', '<b>지역별로 골라 체크</b>해 두는 목록입니다. 다녀온 곳은 체크해 두세요.'],
-      ann: ['응모 발표일', '<b>12월에 응모한 9건</b>의 발표일입니다. 발표 당일 아침에 명단을 확인해 알려 드립니다.']
-    };
-    var t = TITLES[name] || TITLES.work;
-    var titleEl = document.getElementById('project-title');
-    var descEl = document.getElementById('project-desc');
-    if (titleEl) titleEl.textContent = t[0];
-    if (descEl) descEl.innerHTML = t[1];
-    if (history.replaceState) {
-      try { history.replaceState(null, '', '#project/' + name); } catch(e){}
-    }
+    Object.keys(infoViews).forEach(function(k){
+      if (infoViews[k]) infoViews[k].hidden = (k !== name);
+    });
   }
 
   tabs.forEach(function(t){
     t.addEventListener('click', function(){ showTab(t.dataset.tab); });
   });
-  subs.forEach(function(b){
-    b.addEventListener('click', function(){ showSub(b.dataset.sub); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  infoTabs.forEach(function(b){
+    b.addEventListener('click', function(){
+      showInfo(b.dataset.isub);
+      if (history.replaceState) { try { history.replaceState(null, '', '#info/' + currentInfo); } catch(e){} }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   });
   $$('[data-goto]').forEach(function(b){
     b.addEventListener('click', function(){ showTab(b.dataset.goto, b.dataset.sub); });
-  });
-  $$('[data-sub]').forEach(function(b){
-    if (b.classList.contains('subtab')) return;
-    b.addEventListener('click', function(){ showSub(b.dataset.sub); });
   });
 
   function fromHash(){
     var h = (location.hash || '').replace('#', '');
     if (!h) return;
     var parts = h.split('/');
-    var name = parts[0];
+    var name = parts[0], sub = parts[1] || '';
+    if (name === 'project' && sub === 'travel') { name = 'travel'; sub = ''; }
+    else if (name === 'project' && sub === 'ann') { name = 'info'; sub = 'ann'; }
+    else if (name === 'project' && sub === 'work') { sub = ''; }
+    else if (name === 'talk') { name = 'settings'; sub = ''; }
     if (!document.getElementById('panel-' + name)) return;
-    showTab(name, parts[1]);
+    showTab(name, sub);
   }
 
   /* ---------- tasks ---------- */
