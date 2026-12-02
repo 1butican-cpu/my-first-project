@@ -185,6 +185,13 @@
   .news-list li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:#D8CBB6;}
   .news-list b{font-weight:700;color:var(--ink);}
   .news-list small{display:block;font-size:11px;color:var(--muted);margin-top:1px;line-height:1.5;}
+  /* 뉴스·경매 바로가기 링크 */
+  .news-list a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;}
+  .news-list a b{border-bottom:1px solid transparent;}
+  .news-list a:hover b,.news-list a:focus-visible b{border-bottom-color:#D8CBB6;}
+  .news-list a:active b{color:var(--accent-deep);}
+  .news-list a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  .ext{display:inline-block;margin-left:3px;font-size:9.5px;font-weight:800;color:var(--accent);letter-spacing:0;transform:translateY(-1px);}
 
   /* ---------- timeline ---------- */
   .tlx{list-style:none;margin:0;padding:0;}
@@ -431,6 +438,11 @@
   .auc-name{margin:0;font-size:12.5px;font-weight:700;letter-spacing:-.3px;line-height:1.4;}
   .auc-meta{margin:3px 0 0;font-size:10.5px;color:var(--ink-2);line-height:1.5;}
   .auc-case{margin:2px 0 0;font-size:9.5px;color:#B3A896;line-height:1.5;}
+  .auc-name a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;}
+  .auc-name a:hover,.auc-name a:focus-visible{text-decoration:underline;text-underline-offset:2px;text-decoration-color:#D8CBB6;}
+  .auc-name a:active{color:var(--accent-deep);}
+  .auc-name a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  .ih-cron a,.note a{color:var(--accent-deep);text-decoration:none;border-bottom:1px dotted #D8CBB6;}
   .auc-right{flex:none;text-align:right;padding-top:1px;}
   .auc-price{display:block;font-size:14px;font-weight:800;letter-spacing:-.6px;color:var(--accent-deep);font-variant-numeric:tabular-nums;white-space:nowrap;}
   .auc-pct{display:block;font-size:9px;color:var(--muted);margin-top:1px;white-space:nowrap;}
@@ -654,22 +666,22 @@
         <div class="news-sec">
           <span class="chip chip-accent">정치</span>
           <ul class="news-list">
-            <li><b>여야, 내년도 예산안 825조 원 합의</b><small>오늘 본회의 처리 예정</small></li>
-            <li><b>대통령 직속 민생대전환위원장에 우원식 전 의장 지명</b></li>
+            <li><a href="https://www.ytn.co.kr/_ln/0101_202612020956384999" target="_blank" rel="noopener noreferrer"><b>여야, 내년도 예산안 825조 원 합의</b><span class="ext" aria-hidden="true">↗</span></a><small>오늘 본회의 처리 예정</small></li>
+            <li><a href="https://www.yna.co.kr/view/MYH20261202001900038" target="_blank" rel="noopener noreferrer"><b>대통령 직속 민생대전환위원장에 우원식 전 의장 지명</b><span class="ext" aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
         <div class="news-sec">
           <span class="chip chip-slate">사회·국제</span>
           <ul class="news-list">
-            <li><b>북한 김정은 위원장 방중 · 시진핑 주석과 정상회담</b></li>
-            <li><b>워런 버핏, 향년 96세 별세</b></li>
+            <li><a href="https://www.yna.co.kr/view/AKR20261202018851504" target="_blank" rel="noopener noreferrer"><b>북한 김정은 위원장 방중 · 시진핑 주석과 정상회담</b><span class="ext" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.yna.co.kr/view/AKR20261202028651009" target="_blank" rel="noopener noreferrer"><b>워런 버핏, 향년 96세 별세</b><span class="ext" aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
         <div class="news-sec">
           <span class="chip chip-green">경제</span>
           <ul class="news-list">
-            <li><b>11월 소비자물가 2.7% · 근원물가 2.9% 상승</b></li>
-            <li><b>정부·한은, 내구재·가공식품 가격 점검</b></li>
+            <li><a href="https://www.yna.co.kr/view/AKR20261202023752002" target="_blank" rel="noopener noreferrer"><b>11월 소비자물가 2.7% · 근원물가 2.9% 상승</b><span class="ext" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8727825" target="_blank" rel="noopener noreferrer"><b>정부·한은, 내구재·가공식품 가격 점검</b><span class="ext" aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
       </div>
@@ -985,7 +997,7 @@
             <span class="chip chip-accent">12/2 조회</span>
           </div>
           <p>서울 5구(영등포·양천·구로·서대문·마포) <b>5억~12억</b> · 고양 덕은동 <b>5억~10억</b><br>최저매각가격 기준 · 매각기일 12/2~12/16 물건 <b>9건</b></p>
-          <p class="ih-cron">매주 수요일 09:00 갱신 · 대법원 법원경매정보</p>
+          <p class="ih-cron">매주 수요일 09:00 갱신 · <a href="https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ151F00.xml" target="_blank" rel="noopener noreferrer">대법원 법원경매정보 ↗</a></p>
         </div>
 
         <div class="sum-row">
@@ -1001,7 +1013,7 @@
         <ul class="auc-list">
           <li class="auc">
             <div class="auc-body">
-              <p class="auc-name">푸른마을2단지 202동 1204호</p>
+              <p class="auc-name"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EB%82%A8%EB%B6%80%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90%202026%ED%83%80%EA%B2%BD6218" target="_blank" rel="noopener noreferrer">푸른마을2단지 202동 1204호<span class="ext" aria-hidden="true">↗</span></a></p>
               <p class="auc-meta">양천구 신정동 · 49.16㎡ · 13층 중 12층</p>
               <p class="auc-case">서울남부지법 2026타경6218</p>
             </div>
@@ -1013,7 +1025,7 @@
           </li>
           <li class="auc">
             <div class="auc-body">
-              <p class="auc-name">해태아파트 101동 1208호</p>
+              <p class="auc-name"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EB%82%A8%EB%B6%80%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90%202026%ED%83%80%EA%B2%BD6538" target="_blank" rel="noopener noreferrer">해태아파트 101동 1208호<span class="ext" aria-hidden="true">↗</span></a></p>
               <p class="auc-meta">양천구 신월동 · 84.05㎡ · 18층 중 12층</p>
               <p class="auc-case">서울남부지법 2026타경6538</p>
             </div>
@@ -1029,7 +1041,7 @@
         <ul class="auc-list">
           <li class="auc">
             <div class="auc-body">
-              <p class="auc-name">풍림아이원 101동 1201호</p>
+              <p class="auc-name"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EC%84%9C%EB%B6%80%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90%202026%ED%83%80%EA%B2%BD50397" target="_blank" rel="noopener noreferrer">풍림아이원 101동 1201호<span class="ext" aria-hidden="true">↗</span></a></p>
               <p class="auc-meta">서대문구 홍은동 · 130.54㎡ · 12층</p>
               <p class="auc-case">서울서부지법 2026타경50397</p>
             </div>
@@ -1041,7 +1053,7 @@
           </li>
           <li class="auc">
             <div class="auc-body">
-              <p class="auc-name">성원아파트 104동 1004호</p>
+              <p class="auc-name"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EC%84%9C%EB%B6%80%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90%202026%ED%83%80%EA%B2%BD50835" target="_blank" rel="noopener noreferrer">성원아파트 104동 1004호<span class="ext" aria-hidden="true">↗</span></a></p>
               <p class="auc-meta">서대문구 연희동 · 84.95㎡ · 10층</p>
               <p class="auc-case">서울서부지법 2026타경50835</p>
             </div>
@@ -1053,7 +1065,7 @@
           </li>
           <li class="auc">
             <div class="auc-body">
-              <p class="auc-name">넥서스빌 501호</p>
+              <p class="auc-name"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EC%84%9C%EB%B6%80%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90%202026%ED%83%80%EA%B2%BD50447" target="_blank" rel="noopener noreferrer">넥서스빌 501호<span class="ext" aria-hidden="true">↗</span></a></p>
               <p class="auc-meta">서대문구 홍은동 · 141.51㎡ · 5층</p>
               <p class="auc-case">서울서부지법 2026타경50447</p>
             </div>
@@ -1069,7 +1081,7 @@
         <ul class="auc-list">
           <li class="auc">
             <div class="auc-body">
-              <p class="auc-name">신도림태영타운 106동 1506호</p>
+              <p class="auc-name"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EB%82%A8%EB%B6%80%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90%202026%ED%83%80%EA%B2%BD33" target="_blank" rel="noopener noreferrer">신도림태영타운 106동 1506호<span class="ext" aria-hidden="true">↗</span></a></p>
               <p class="auc-meta">구로구 구로동 · 84.87㎡ · 21층 중 15층</p>
               <p class="auc-case">서울남부지법 2026타경33 · 감정가 14억은 시세 재확인 권장</p>
             </div>
@@ -1081,7 +1093,7 @@
           </li>
           <li class="auc">
             <div class="auc-body">
-              <p class="auc-name">상우아파트 101동 1003호</p>
+              <p class="auc-name"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EB%82%A8%EB%B6%80%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90%202024%ED%83%80%EA%B2%BD139034" target="_blank" rel="noopener noreferrer">상우아파트 101동 1003호<span class="ext" aria-hidden="true">↗</span></a></p>
               <p class="auc-meta">구로구 개봉동 · 96.30㎡ · 10층</p>
               <p class="auc-case">서울남부지법 2024타경139034</p>
             </div>
@@ -1097,7 +1109,7 @@
         <ul class="auc-list">
           <li class="auc">
             <div class="auc-body">
-              <p class="auc-name">충정로3가 209호</p>
+              <p class="auc-name"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EC%84%9C%EB%B6%80%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90%202026%ED%83%80%EA%B2%BD50204" target="_blank" rel="noopener noreferrer">충정로3가 209호<span class="ext" aria-hidden="true">↗</span></a></p>
               <p class="auc-meta">서대문구 충정로3가 · 99.5㎡ · 2층</p>
               <p class="auc-case">서울서부지법 2026타경50204 · 단지명 없는 소규모 건물</p>
             </div>
@@ -1109,7 +1121,7 @@
           </li>
           <li class="auc">
             <div class="auc-body">
-              <p class="auc-name">두산아파트 101동 509호</p>
+              <p class="auc-name"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EC%84%9C%EB%B6%80%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90%202024%ED%83%80%EA%B2%BD58370" target="_blank" rel="noopener noreferrer">두산아파트 101동 509호<span class="ext" aria-hidden="true">↗</span></a></p>
               <p class="auc-meta">서대문구 북아현동 · 59.96㎡ · 5층</p>
               <p class="auc-case">서울서부지법 2024타경58370</p>
             </div>
@@ -1120,6 +1132,11 @@
             </div>
           </li>
         </ul>
+
+        <p class="note">
+          <b>바로 가기 ·</b> 물건 이름을 누르면 그 사건의 경매 정보(감정가·최저가·기일·권리분석)가 네이버에서 바로 열립니다.
+          대법원 <a href="https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ151F00.xml" target="_blank" rel="noopener noreferrer">법원경매정보 물건상세검색 ↗</a>은 법원과 사건번호를 입력해야 상세가 열려 물건별 직링크를 지원하지 않습니다 — 위 사건번호를 그대로 넣으시면 됩니다.
+        </p>
 
         <p class="note">
           <b>확인할 것 ·</b> 임차인·선순위·배당요구는 매각물건명세서(기일 1주 전부터 열람)와 등기사항전부증명서로 다시 확인해야 합니다.
