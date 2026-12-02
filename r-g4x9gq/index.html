@@ -221,6 +221,46 @@
   .task.done .task-title{color:var(--muted);text-decoration:line-through;}
   .task-meta{margin:3px 0 0;font-size:11px;color:var(--muted);line-height:1.55;}
   .task-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;}
+  .task-del{
+    flex:none;appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#C2B8A8;
+    font-size:17px;line-height:1;padding:3px 5px;margin:-2px -4px 0 0;border-radius:8px;cursor:pointer;
+  }
+  .task-del:hover,.task-del:active{color:var(--accent-deep);background:var(--accent-soft);}
+
+  /* ---------- add task ---------- */
+  .add-task{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:12px 13px 11px;margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .at-head{display:flex;align-items:center;gap:6px;margin-bottom:9px;}
+  .at-head b{font-size:12.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink);}
+  .at-head span{font-size:10px;color:var(--muted);font-weight:600;}
+  .at-form{margin:0;}
+  .at-input{
+    display:block;width:100%;appearance:none;-webkit-appearance:none;
+    border:1px solid var(--line);background:var(--field);border-radius:11px;
+    padding:11px 12px;font-size:13px;font-family:inherit;color:var(--ink);letter-spacing:-.2px;
+  }
+  .at-input::placeholder{color:#B6AC9D;}
+  .at-input:focus{outline:2px solid #E9C9B4;outline-offset:0;border-color:#E0BCA4;background:#FFFDF9;}
+  .at-row{display:flex;gap:7px;margin-top:7px;}
+  .at-select{
+    flex:1;min-width:0;appearance:none;-webkit-appearance:none;
+    border:1px solid var(--line);background-color:var(--field);border-radius:11px;
+    padding:9px 28px 9px 11px;font-size:12px;font-weight:700;font-family:inherit;color:var(--ink-2);cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%239A9184' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 11px center;
+  }
+  .at-select:focus{outline:2px solid #E9C9B4;outline-offset:0;border-color:#E0BCA4;}
+  .at-add{
+    flex:none;appearance:none;-webkit-appearance:none;border:0;background:var(--accent);color:#FFFDF9;
+    font-size:12.5px;font-weight:800;font-family:inherit;letter-spacing:-.3px;
+    border-radius:11px;padding:9px 18px;cursor:pointer;transition:background .15s ease;
+  }
+  .at-add:hover,.at-add:active{background:var(--accent-deep);}
+  .at-note{margin:8px 1px 0;font-size:10.5px;color:var(--muted);line-height:1.55;letter-spacing:-.2px;}
+  .at-shake{animation:atShake .28s ease;}
+  @keyframes atShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-3px);}75%{transform:translateX(3px);}}
 
   /* ---------- project cards ---------- */
   .pc{
@@ -613,6 +653,23 @@
       <h2 class="panel-title">할일</h2>
       <p class="panel-desc"><b>체크해서 끝내는</b> 오늘의 실행 목록입니다. 체크한 것은 이 기기에 기억됩니다.</p>
 
+      <div class="add-task">
+        <div class="at-head"><b>+ 할 일 직접 적기</b><span>바로 아래 목록에 더해집니다</span></div>
+        <form class="at-form" id="task-form" autocomplete="off">
+          <input class="at-input" id="task-input" name="task" type="text" maxlength="80"
+                 placeholder="예. 내일 오후 2시 치과 예약 확인" aria-label="할 일 내용">
+          <div class="at-row">
+            <select class="at-select" id="task-cat" name="cat" aria-label="분류 선택">
+              <option value="today">오늘</option>
+              <option value="week">이번 주</option>
+              <option value="memo">메모</option>
+            </select>
+            <button class="at-add" type="submit">추가</button>
+          </div>
+        </form>
+        <p class="at-note">직접 적은 할일은 이 기기에만 저장됩니다. 알림이나 캘린더 연동이 필요하면 피클 채팅에 말씀해 주세요.</p>
+      </div>
+
       <div class="today-progress">
         <div class="tp-top">
           <span>오늘 할일</span>
@@ -623,7 +680,7 @@
 
       <div class="group">
         <div class="group-head"><h3>오늘</h3><span class="g-count">3건</span></div>
-        <ul class="task-list">
+        <ul class="task-list" data-list="today">
           <li class="task">
             <input type="checkbox" id="t1" data-task="t1">
             <div class="task-body">
@@ -650,7 +707,7 @@
 
       <div class="group">
         <div class="group-head"><h3>이번 주</h3><span class="g-count">2건</span></div>
-        <ul class="task-list">
+        <ul class="task-list" data-list="week">
           <li class="task">
             <input type="checkbox" id="t4" data-task="t4">
             <div class="task-body">
@@ -702,6 +759,11 @@
             </div>
           </li>
         </ul>
+      </div>
+
+      <div class="group" id="group-memo" hidden>
+        <div class="group-head"><h3>메모</h3><span class="g-count">0건</span></div>
+        <ul class="task-list" data-list="memo"></ul>
       </div>
     </section>
 
@@ -1110,18 +1172,131 @@
 
   /* ---------- tasks ---------- */
   var TASK_KEY = 'asr.tasks.v1';
-  var boxes = $$('.task input[type=checkbox]');
+  var CUSTOM_KEY = 'asr.customTasks.v1';
   var taskState = load(TASK_KEY, {});
+  var customTasks = load(CUSTOM_KEY, []);
+  if (!Array.isArray(customTasks)) customTasks = [];
+  customTasks = customTasks.filter(function(t){
+    return t && typeof t.title === 'string' && t.title.trim();
+  }).map(function(t){
+    return {
+      id: String(t.id || ('u' + Math.random().toString(36).slice(2, 9))),
+      title: String(t.title).slice(0, 80),
+      cat: (t.cat === 'week' || t.cat === 'memo') ? t.cat : 'today',
+      done: !!t.done,
+      at: t.at || ''
+    };
+  });
+
   var doneEl = $('#task-done'), totalEl = $('#task-total'), barEl = $('#task-bar');
+  var lists = {
+    today: document.querySelector('[data-list="today"]'),
+    week: document.querySelector('[data-list="week"]'),
+    memo: document.querySelector('[data-list="memo"]')
+  };
+  var memoGroup = $('#group-memo');
+
+  function persistCustom(){
+    save(CUSTOM_KEY, customTasks);
+  }
+  function listItems(ul){
+    if (!ul) return [];
+    return Array.prototype.filter.call(ul.children, function(el){
+      return el.classList && el.classList.contains('task');
+    });
+  }
 
   function refreshTasks(){
-    var total = boxes.length;
-    var done = boxes.filter(function(b){ return b.checked; }).length;
+    var all = document.querySelectorAll('.task input[type=checkbox]');
+    var total = all.length, done = 0;
+    for (var i = 0; i < all.length; i++) { if (all[i].checked) done++; }
     totalEl.textContent = total;
     doneEl.textContent = done;
     barEl.style.width = total ? Math.round(done / total * 100) + '%' : '0%';
+
+    Object.keys(lists).forEach(function(k){
+      var ul = lists[k];
+      if (!ul) return;
+      var n = listItems(ul).length;
+      var group = ul.closest ? ul.closest('.group') : null;
+      var cnt = group ? group.querySelector('.g-count') : null;
+      if (cnt) cnt.textContent = n + '건';
+      if (k === 'memo' && memoGroup) memoGroup.hidden = (n === 0);
+    });
   }
-  boxes.forEach(function(cb){
+
+  function makeCustomTask(item){
+    var li = document.createElement('li');
+    li.className = 'task' + (item.done ? ' done' : '');
+    li.setAttribute('data-custom-id', item.id);
+
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.id = 'c-' + item.id;
+    cb.checked = !!item.done;
+    cb.setAttribute('aria-label', item.title);
+
+    var body = document.createElement('div');
+    body.className = 'task-body';
+    var label = document.createElement('label');
+    label.setAttribute('for', cb.id);
+    var title = document.createElement('p');
+    title.className = 'task-title';
+    title.textContent = item.title;
+    label.appendChild(title);
+    body.appendChild(label);
+
+    var meta = document.createElement('p');
+    meta.className = 'task-meta';
+    meta.textContent = '직접 적은 할일 · 이 기기에만 저장';
+    body.appendChild(meta);
+
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'task-del';
+    del.innerHTML = '&times;';
+    del.title = '지우기';
+    del.setAttribute('aria-label', item.title + ' 지우기');
+
+    cb.addEventListener('change', function(){
+      item.done = cb.checked;
+      li.classList.toggle('done', cb.checked);
+      persistCustom();
+      refreshTasks();
+      if (cb.checked) toast('끝난 일로 표시했습니다.');
+    });
+
+    del.addEventListener('click', function(){
+      customTasks = customTasks.filter(function(t){ return t.id !== item.id; });
+      persistCustom();
+      if (li.parentNode) li.parentNode.removeChild(li);
+      refreshTasks();
+      toast('할 일을 지웠습니다.');
+    });
+
+    li.appendChild(cb);
+    li.appendChild(body);
+    li.appendChild(del);
+    return li;
+  }
+
+  function renderCustom(){
+    Object.keys(lists).forEach(function(k){
+      var ul = lists[k];
+      if (!ul) return;
+      Array.prototype.slice.call(ul.querySelectorAll('li[data-custom-id]')).forEach(function(el){
+        el.parentNode.removeChild(el);
+      });
+    });
+    customTasks.forEach(function(item){
+      var ul = lists[item.cat] || lists.today;
+      if (ul) ul.appendChild(makeCustomTask(item));
+    });
+    refreshTasks();
+  }
+
+  // 정적으로 적힌 할일의 체크 상태
+  $$('.task input[type=checkbox][data-task]').forEach(function(cb){
     var id = cb.dataset.task;
     if (taskState[id]) cb.checked = true;
     cb.closest('.task').classList.toggle('done', cb.checked);
@@ -1133,6 +1308,38 @@
       if (cb.checked) toast('끝난 일로 표시했습니다.');
     });
   });
+
+  // 직접 적는 할일
+  var taskForm = $('#task-form'), taskInput = $('#task-input'), taskCat = $('#task-cat');
+  if (taskForm && taskInput && taskCat) {
+    taskForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var text = (taskInput.value || '').replace(/\s+/g, ' ').trim();
+      if (!text) {
+        toast('할 일을 먼저 적어 주세요.');
+        taskInput.classList.remove('at-shake');
+        void taskInput.offsetWidth;
+        taskInput.classList.add('at-shake');
+        taskInput.focus();
+        return;
+      }
+      var cat = lists[taskCat.value] ? taskCat.value : 'today';
+      customTasks.push({
+        id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        title: text.slice(0, 80),
+        cat: cat,
+        done: false,
+        at: new Date().toISOString()
+      });
+      persistCustom();
+      taskInput.value = '';
+      renderCustom();
+      toast(cat === 'memo' ? '메모에 적어 두었습니다.' : (cat === 'week' ? '이번 주 할일에 더했습니다.' : '오늘 할일에 더했습니다.'));
+      taskInput.focus();
+    });
+  }
+
+  renderCustom();
   refreshTasks();
 
   /* ---------- settings ---------- */
