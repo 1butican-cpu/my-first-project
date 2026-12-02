@@ -406,7 +406,7 @@
   .info-head .ih-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
   .info-head h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.4px;}
   .info-head p{margin:6px 0 0;font-size:11px;color:var(--ink-2);line-height:1.65;}
-  .info-head p b{color:var(--ink);}
+  .info-head p b{color:var(--ink);white-space:nowrap;}
   .info-head .ih-cron{margin-top:7px;font-size:10px;color:var(--muted);font-weight:700;}
   .sum-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px;}
 
@@ -1797,6 +1797,7 @@
       if (p.region !== currentRegion){
         currentRegion = p.region;
         currentGroup = null;
+        listEl = null;
         var rh = document.createElement('div');
         rh.className = 'region-head';
         rh.innerHTML = '<span>' + (REGION_LABEL[p.region] || p.region) + '</span><span class="rn">' + list.filter(function(x){ return x.region === p.region; }).length + '곳</span><span class="rl"></span>';
