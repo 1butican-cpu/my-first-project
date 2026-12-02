@@ -545,6 +545,10 @@
     .brand h1{font-size:22px;}
     .glance{grid-template-columns:1fr;}
   }
+  @media (max-width:344px){
+    .tabs{grid-template-columns:repeat(4,minmax(0,1fr));}
+    .tab{font-size:11.5px;padding:6px 0;}
+  }
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important;transition:none !important;}
     html{scroll-behavior:auto;}
