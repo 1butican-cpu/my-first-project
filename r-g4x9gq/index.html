@@ -865,7 +865,7 @@
             <span class="at-hint" id="task-mode-hint">날짜 칸을 탭하면 달력이 열립니다</span>
           </div>
         </form>
-        <p class="at-note">오늘은 <b>오늘</b>, 이번 주 일요일까지는 <b>이번 주</b>, 그 뒤 날짜는 <b>예정</b> 목록에 날짜와 함께 들어갑니다. 직접 적은 할일은 이 기기에만 저장됩니다.</p>
+        <p class="at-note">오늘은 <b>오늘</b>, 이번 주 일요일까지는 <b>이번 주</b>, 그 뒤 날짜는 <b>예정</b> 목록에 날짜와 함께 들어갑니다. 지난 날짜로 적은 할일은 다음 날이 되면 저절로 지워집니다. 직접 적은 할일은 이 기기에만 저장됩니다.</p>
       </div>
 
       <div class="today-progress tp-today">
@@ -1699,7 +1699,7 @@
 
   <footer>
     <span>AI 비서방 · 지성과자유</span>
-    <span>마지막 정리 2026.12.3 08:06</span>
+    <span>마지막 정리 2026.12.3 12:20</span>
   </footer>
 </div>
 
@@ -1798,6 +1798,7 @@
 
   /* ---------- tasks ---------- */
   var TASK_KEY = 'asr.tasks.v1';
+  var TASK_DAILY_KEY = 'asr.tasksDaily.v1';   // '오늘' 목록 체크는 날짜별로 따로 저장
   var CUSTOM_KEY = 'asr.customTasks.v1';
   var taskState = load(TASK_KEY, {});
   var customTasks = load(CUSTOM_KEY, []);
@@ -1855,6 +1856,7 @@
   function catOf(item){
     if (item.date) {
       var today = todayYMD();
+      if (item.date < today) return 'past';   // 지난 날짜는 목록에 넣지 않는다(곧 저장소에서도 지운다)
       if (item.date <= today) return 'today';
       if (item.date <= endOfWeekYMD(today)) return 'week';
       return 'later';
@@ -1880,6 +1882,22 @@
   function persistCustom(){
     save(CUSTOM_KEY, customTasks);
   }
+
+  // 어제 이전 날짜로 직접 적은 할일은 오늘 목록에 남기지 않고 저장소에서도 지운다.
+  // (오늘이거나 오늘 이후 날짜로 적은 할일은 그대로 둔다)
+  function prunePastCustomTasks(){
+    var today = todayYMD();
+    var before = customTasks.length;
+    customTasks = customTasks.filter(function(t){
+      return !(t.date && t.date < today);
+    });
+    if (customTasks.length !== before) {
+      persistCustom();
+      return before - customTasks.length;
+    }
+    return 0;
+  }
+  prunePastCustomTasks();
   function listItems(ul){
     if (!ul) return [];
     return Array.prototype.filter.call(ul.children, function(el){
@@ -2002,6 +2020,7 @@
     var buckets = { today: [], week: [], later: [], memo: [] };
     customTasks.forEach(function(item){
       var k = catOf(item);
+      if (k === 'past') return;
       (buckets[k] || buckets.memo).push(item);
     });
     ['week', 'later'].forEach(function(k){
@@ -2019,24 +2038,72 @@
   }
 
   // 정적으로 적힌 할일의 체크 상태
+  // '오늘' 목록은 매일 새로 쓰이는 목록이라, 체크 상태도 날짜별로 따로 보관한다.
+  // 그래서 어제 체크한 '독서', '이메일 확인' 같은 매일 루틴이 오늘 체크된 채로 보이지 않는다.
+  var todayTaskBoxes = lists.today
+    ? Array.prototype.slice.call(lists.today.querySelectorAll('input[type=checkbox][data-task]'))
+    : [];
+  function isTodayTaskBox(cb){ return todayTaskBoxes.indexOf(cb) !== -1; }
+
+  var TODAY = todayYMD();
+  var dailyTaskState = load(TASK_DAILY_KEY, null);
+  if (!dailyTaskState || typeof dailyTaskState !== 'object' ||
+      String(dailyTaskState.date) !== TODAY || !dailyTaskState.ids || typeof dailyTaskState.ids !== 'object') {
+    dailyTaskState = { date: TODAY, ids: {} };
+    save(TASK_DAILY_KEY, dailyTaskState);
+  }
+  // 예전 방식으로 '오늘' 목록 체크가 전체 저장소에 남아 있으면 지운다(오늘로 끌려오지 않게)
+  var legacyCleared = false;
+  todayTaskBoxes.forEach(function(cb){
+    var id = cb.dataset.task;
+    if (Object.prototype.hasOwnProperty.call(taskState, id)) { delete taskState[id]; legacyCleared = true; }
+  });
+  if (legacyCleared) save(TASK_KEY, taskState);
+
+  function stateFor(cb){ return isTodayTaskBox(cb) ? dailyTaskState.ids : taskState; }
+
   $$('.task input[type=checkbox][data-task]').forEach(function(cb){
     var id = cb.dataset.task;
-    if (taskState[id]) cb.checked = true;
+    if (stateFor(cb)[id]) cb.checked = true;
     cb.closest('.task').classList.toggle('done', cb.checked);
     cb.addEventListener('change', function(){
-      taskState[id] = cb.checked;
-      save(TASK_KEY, taskState);
+      var st = stateFor(cb);
+      if (cb.checked) st[id] = true; else delete st[id];
+      if (isTodayTaskBox(cb)) save(TASK_DAILY_KEY, dailyTaskState);
+      else save(TASK_KEY, taskState);
       cb.closest('.task').classList.toggle('done', cb.checked);
       refreshTasks();
       if (cb.checked) toast('끝난 일로 표시했습니다.');
     });
   });
 
+  // 날짜가 바뀌었는지 확인 — 페이지를 켜 둔 채 날이 바뀌어도 어제 체크가 남지 않게 한다
+  function checkDayRollover(){
+    var today = todayYMD();
+    if (today === TODAY) return false;
+    TODAY = today;
+    dailyTaskState = { date: TODAY, ids: {} };
+    save(TASK_DAILY_KEY, dailyTaskState);
+    todayTaskBoxes.forEach(function(cb){
+      cb.checked = false;
+      cb.closest('.task').classList.remove('done');
+    });
+    if (taskDate) { taskDate.min = TODAY; taskDate.value = TODAY; }
+    prunePastCustomTasks();
+    renderCustom();
+    refreshTasks();
+    toast('날짜가 바뀌어 오늘 체크를 새로 시작했습니다.');
+    return true;
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) checkDayRollover();
+  });
+  window.addEventListener('focus', checkDayRollover);
+
   // 직접 적는 할일 (날짜 선택 · 메모 전환)
   var taskForm = $('#task-form'), taskInput = $('#task-input');
   var taskDate = $('#task-date'), taskMode = $('#task-mode'), taskHint = $('#task-mode-hint');
   var memoMode = false;
-  var TODAY = todayYMD();
 
   function setTaskMode(memo){
     memoMode = !!memo;
@@ -2075,6 +2142,8 @@
       var date = '';
       if (!memoMode) {
         date = (taskDate && dateParts(taskDate.value)) ? taskDate.value : TODAY;
+        // 지난 날짜는 받지 않는다 — 오늘 날짜로 맞춘다
+        if (date < TODAY) date = TODAY;
       }
       var item = {
         id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
