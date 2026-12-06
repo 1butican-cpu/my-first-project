@@ -917,14 +917,6 @@
         <span class="tp-sub" id="today-sub">오늘 목록에서 <b>0</b>건 남았습니다</span>
       </div>
 
-      <div class="today-progress">
-        <div class="tp-top">
-          <span>전체 할일</span>
-          <span><b id="task-done">0</b> / <span id="task-total">0</span> 완료</span>
-        </div>
-        <div class="bar"><i id="task-bar" style="width:0%"></i></div>
-      </div>
-
       <div class="group">
         <div class="group-head"><h3>오늘</h3><span class="g-count">6건</span></div>
         <ul class="task-list" data-list="today">
@@ -2311,7 +2303,6 @@
     return 'today';
   }
 
-  var doneEl = $('#task-done'), totalEl = $('#task-total'), barEl = $('#task-bar');
   var todayDoneEl = $('#today-done'), todayTotalEl = $('#today-total'),
       todayBarEl = $('#today-bar'), todaySubEl = $('#today-sub');
   var lists = {
@@ -2350,13 +2341,6 @@
   }
 
   function refreshTasks(){
-    var all = document.querySelectorAll('.task input[type=checkbox]');
-    var total = all.length, done = 0;
-    for (var i = 0; i < all.length; i++) { if (all[i].checked) done++; }
-    totalEl.textContent = total;
-    doneEl.textContent = done;
-    barEl.style.width = total ? Math.round(done / total * 100) + '%' : '0%';
-
     // 오늘 할일 진행률 · 오늘 목록(기본 + 오늘 날짜로 직접 적은 것)만 센다
     var todayItems = listItems(lists.today);
     var todayTotal = todayItems.length, todayDone = 0;
