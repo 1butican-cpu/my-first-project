@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>390px 화면</title>
+<style>
+  html,body{margin:0;padding:0;background:#e9edf2;}
+  #frame{width:390px;height:844px;border:0;display:block;margin:0 auto;background:#fff;}
+</style>
+</head>
+<body>
+<iframe id="frame" src="index.html#travel"></iframe>
+<script>
+const f = document.getElementById('frame');
+f.addEventListener('load', async () => {
+  const d = f.contentDocument;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  await wait(1400);
+  const seoul = [...d.querySelectorAll('.fchip')].find(c => c.dataset.region === '서울');
+  if (seoul) seoul.click();
+  await wait(500);
+  const h = [...d.querySelectorAll('#place-results .city-head')].find(e => e.textContent.includes('올겨울 서울 빛 명소'));
+  if (h) h.scrollIntoView({block: 'start'});
+  await wait(400);
+});
+</script>
+</body>
+</html>
